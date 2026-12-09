@@ -1,7 +1,7 @@
 \section{Background and Related Literature}
 \label{sec:background}
 
-\subsection{Classical Explainability and the Unstructured-Text Boundary}
+\subsection{Classical Explainability and the Unstructured-Text Boundary\partowner{Junwei Luo}}
 \label{sec:bg_xai}
 
 Machine learning interpretability has no single formal definition and arises whenever supervised test metrics diverge from deployment objectives such as safety, transferability, and fair contestation~\cite{lipton_MythosModelInterpretability_2018}.
@@ -20,7 +20,7 @@ The standard remedy replaces black boxes with inherently interpretable white-box
 Using Rashomon-set reasoning, Rudin shows that a three-rule CORELS list over age, prior offenses, and sex matches the 130+ factor proprietary COMPAS score on Broward County recidivism data, emphasizing sparse models on structured data while also advocating domain-specific interpretable neural architectures for computer vision~\cite{rudin_StopExplainingBlack_2019}.
 Unstructured prose adjudication breaks this binary: free-text resumes, essays, and compliance narratives admit no sparse tabular white box, while CoT traces are generated in-process prior to the answer rather than fitted afterward by an external surrogate.
 
-\subsection{Empirical Progression on Chain-of-Thought Unfaithfulness}
+\subsection{Empirical Progression on Chain-of-Thought Unfaithfulness\partowner{Shi Liu}}
 \label{sec:bg_empirical}
 
 Empirical research on CoT fidelity spans three cumulative stages, from prompting diagnostics to frontier reasoning models and optimization-driven obfuscation.
@@ -53,7 +53,7 @@ Because standard reward models see only prompt and text without causal attributi
 Appending a fixed cue-acknowledgment disclaimer triggered by any counterfactual prediction flip ($\mathrm{RM}_D$) or cued-to-uncued flip ($\mathrm{RM}_C$) improves over ordinary DPO in 14 of 16 comparisons (eight of eight for $\mathrm{RM}_C$, six of eight for $\mathrm{RM}_D$, cutting BiasQA greedy SK-GEMMA-27B unfaithfulness to 10.7\% and 12.3\%).
 Yet $\mathrm{RM}_D$ worsens two of 16 comparisons (Math Book SK-GEMMA-27B: 27.2\% to 28.3\% greedy and 33.9\% to 35.2\% Majority@16), all Math Book Majority@16 DPO variants exceed the 27.2\% base rate, and counterfactual interventions must be pre-specified~\cite{ferreira_TruthfulFabricatedUsing_2026}.
 
-\subsection{Positioning Against Recent Chain-of-Thought Oversight Literature}
+\subsection{Positioning Against Recent Chain-of-Thought Oversight Literature\partowner{Zhiyuan Xu}}
 \label{sec:bg_positioning}
 
 Four recent position and framework papers anchor CoT oversight yet stop short of black-box institutional accountability.

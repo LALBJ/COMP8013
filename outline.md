@@ -90,7 +90,7 @@ All three cases are explicitly labeled as analytical hypotheticals extending the
 
 ## Three-Author Split and Submission Rules
 
-- **Member 1**: Section 1, Section 2.1, Turpin/Arcuschin in Section 2.2, Section 3.1, Section 5.1.
-- **Member 2**: Chen in Section 2.2, Section 2.3 + Table 1, Section 3.2, Section 4.1 to 4.2, Section 5.2.
-- **Member 3**: Ferreira/Baker/Mitrani in Section 2.2, Section 3.3 to 3.4 + Figure 1, Section 4.3, Section 5.3, Section 6 + Table 2, Section 7.
+- **Junwei Luo** covers Sections 1, 2.1, 3.1, 4.1, 5.1, and 6 (including Table 2).
+- **Shi Liu** covers Sections 2.2, 3.2, 3.4 (including Figure 1), 4.2, and 5.2.
+- **Zhiyuan Xu** covers Sections 2.3 (including Table 1), 3.3, 4.3, 5.3, and 7.
 - **Submission Checks**: NeurIPS 2026 `preprint` option intact, 10 to 12 pages excluding References, zero em-dashes, zero semicolons, zero parenthetical cross-references, zero direct agent edits to `main.bib`, and verified numbers/denominators only.
