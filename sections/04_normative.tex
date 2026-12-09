@@ -18,5 +18,17 @@
 
 \subsection{Anti-Discrimination Law and Disclosure Without Legitimacy\partowner{Zhiyuan Xu}}
 \label{sec:norm_law}
-% Target: ~0.40 page
-% Connect concealed and confessed cues to disparate treatment and intent (\cite{huq_WhatDiscriminatoryIntent_2018}), wrongful discrimination (\cite{moreau_WhatDiscrimination_2010}), and disparate impact (\cite{court_GriggsDukePower_1971}).
+
+Separating trace faithfulness from normative justification has direct consequences under anti-discrimination law, where neither concealed cues nor candidly disclosed rationales immunize an adverse decision.
+Across U.S.\ constitutional Equal Protection and Religion Clause jurisprudence, Huq shows that discriminatory intent is not a single mental state of conscious malice, but spans five overlapping conceptions including animus, proxy-based statistical discrimination, and anticlassification, which forbids relying on a suspect criterion whether articulated or not~\cite{huq_WhatDiscriminatoryIntent_2018}.
+Applying Huq's evidentiary analysis to CoT oversight reveals two legal failures.
+First, letting subjective self-accounts control intent doctrine would rarely rule an action unconstitutional, and privileging written semantic text over discovery, circumstantial context, and statistical proof systematically insulates unwritten, opaque discretion from scrutiny~\cite{huq_WhatDiscriminatoryIntent_2018}.
+Treating clean CoT prose as standalone compliance clearance reproduces that exact evidentiary skew at scale.
+Second, openly naming a protected trait in a trace does not legitimate the outcome, because explicit classification or proxy reliance generally triggers heightened constitutional scrutiny rather than immunity~\cite{huq_WhatDiscriminatoryIntent_2018}.
+
+Even if future training or auditing methods achieved high CoT faithfulness, candid disclosure alone would still leave private-sector and statutory anti-discrimination duties unsatisfied.
+Analyzing private-sector anti-discrimination statutes governing employment, housing, education, and services, Moreau argues that discrimination is a personal wrong akin to a tort because it interferes with an individual's entitlement to \emph{deliberative freedoms}, namely the freedom to make life decisions insulated from pressures stemming from normatively extraneous traits such as race, sex, or religion~\cite{moreau_WhatDiscrimination_2010}.
+Under this unified framework, neither secrecy nor openness cures an unjustified infringement: an undisclosed male-only bonus already wrongs female employees before exposure, while openly stated exclusions or benignly motivated neutral rules still infringe deliberative freedoms unless backed by a valid defense such as a bona fide requirement or business necessity~\cite{moreau_WhatDiscrimination_2010}.
+U.S.\ statutory disparate-impact doctrine imposes the same boundary on facially neutral proxies.
+In \emph{Griggs v.\ Duke Power Co.}, the Supreme Court held under Title~VII of the Civil Rights Act of 1964 that employment practices ``fair in form, but discriminatory in operation'' are unlawful absent business necessity, stressing that good intent or the absence of discriminatory intent cannot redeem criteria operating as ``built-in headwinds'' for minority groups without a ``manifest relationship to the employment in question''~\cite{court_GriggsDukePower_1971}.
+A perfectly faithful CoT trace that accurately cites an unvalidated credential or correlated prose proxy therefore improves auditability by exposing the rule in use, yet confers no normative legitimacy under anti-discrimination law.
