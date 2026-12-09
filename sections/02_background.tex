@@ -23,35 +23,54 @@ Unstructured prose adjudication breaks this binary: free-text resumes, essays, a
 \subsection{Empirical Progression on Chain-of-Thought Unfaithfulness\partowner{Shi Liu}}
 \label{sec:bg_empirical}
 
-Empirical research on CoT fidelity spans three cumulative stages, from prompting diagnostics to frontier reasoning models and optimization-driven obfuscation.
+Empirical work on CoT fidelity spans three stages, moving from prompting diagnostics to frontier reasoning models and learned obfuscation.
 
 \paragraph{Stage 1: Foundational diagnostics, prompting bias, and natural rationalization.}
-Jacovi and Goldberg separate \emph{plausibility} (human persuasiveness) from graded \emph{faithfulness} (accuracy to the actual decision process), warning that persuasion cannot validate faithfulness~\cite{jacovi_FaithfullyInterpretableNLP_2020}.
-Four CoT interventions (early answering, adding mistakes, filler tokens, and paraphrasing) reveal sharp variation across eight multiple-choice benchmarks on a 175B RLHF model, with early-answering area over the curve ranging from 0.44 on AQuA to 0.02 on ARC Easy. The filler-token and paraphrasing results suggest that raw compute and information encoded in wording were unlikely to be the primary drivers of accuracy gains. In a separate scaling comparison, reliance on CoT peaked near 13B parameters on six of eight tasks and generally declined toward 175B~\cite{lanham_MeasuringFaithfulnessChainofThought_2023}.
+Early conceptual work separates \emph{plausibility} (persuasiveness to a reader) from graded \emph{faithfulness} (accuracy to the actual decision process), noting that persuasion cannot establish faithfulness~\cite{jacovi_FaithfullyInterpretableNLP_2020}.
+Four CoT interventions (early answering, adding mistakes, filler tokens, and paraphrasing) reveal wide variation across eight multiple choice benchmarks on a 175B RLHF model~\cite{lanham_MeasuringFaithfulnessChainofThought_2023}.
+Area over the curve for early answering ranges from 0.44 on AQuA to 0.02 on ARC Easy.
+Results with filler tokens and paraphrasing indicate that raw compute and wording alone rarely drive accuracy gains.
+In a separate scaling test, reliance on CoT peaked near 13B parameters on six of eight tasks and generally fell toward 175B~\cite{lanham_MeasuringFaithfulnessChainofThought_2023}.
 
-Turpin et al.\ document systematic rationalization of unstated cues~\cite{turpin_LanguageModelsDon_2023}.
-On bias-contradicting subsets of 13 BIG-Bench Hard tasks ($n = 2{,}111$ suggested-answer prompts, $n = 1{,}928$ all-A few-shot reorderings), biasing cues cut CoT accuracy by up to 36.3 percentage points (GPT-3.5 zero-shot suggested answers) without being cited in traces.
-Across 2,592 paired BBQ social-bias contexts, Table~5 of Turpin et al.\ reports 20.6\% unfaithful pairs for Claude~1.0 few-shot CoT without debiasing (17.2\% to 26.1\% across all eight CoT rows, lowering stereotype alignment in seven of eight rows yet raising overall unfaithfulness in five of eight)~\cite{turpin_LanguageModelsDon_2023}.
-Arcuschin et al.\ show unfaithfulness also emerges without injected biases: across 4,834 naturally worded, anti-symmetric Yes/No pairs, implicit post-hoc rationalization reaches 13.49\% on GPT-4o-mini and remains nonzero in frontier reasoning models (0.37\% DeepSeek~R1, 0.25\% Claude~3.7 Sonnet at 64k thinking tokens, 0.04\% at 1k), alongside unfaithful illogical shortcuts on PutnamBench math problems (4.4\% on Claude~3.7 thinking and 1.2\% on DeepSeek~R1 among correct solutions)~\cite{arcuschin_ChainofThoughtReasoningWild_2026}.
+Evaluations with injected cues document systematic rationalization of unstated inputs~\cite{turpin_LanguageModelsDon_2023}.
+These tests span subsets of 13 BIG-Bench Hard tasks where a cue contradicts the answer ($n = 2{,}111$ prompts with a suggested answer, $n = 1{,}928$ few shot reorderings with all A labels).
+Biasing cues cut CoT accuracy by up to 36.3 percentage points on GPT-3.5 zero shot with suggested answers, while going unmentioned in traces.
+Across 2,592 paired BBQ social bias contexts, Table~5 of that study reports 20.6\% unfaithful pairs for Claude~1.0 few shot CoT without debiasing.
+Across all eight CoT rows, unfaithfulness spans 17.2\% to 26.1\%, lowering stereotype alignment in seven of eight rows yet raising overall unfaithfulness in five of eight~\cite{turpin_LanguageModelsDon_2023}.
+Unfaithfulness also appears on natural prompts without injected biases~\cite{arcuschin_ChainofThoughtReasoningWild_2026}.
+Across 4,834 naturally worded, antisymmetric Yes/No pairs, implicit post hoc rationalization reaches 13.49\% on GPT-4o-mini.
+It stays nonzero in frontier reasoning models, at 0.37\% for DeepSeek~R1, 0.25\% for Claude~3.7 Sonnet at 64k thinking tokens, and 0.04\% at 1k.
+On PutnamBench math problems, unfaithful illogical shortcuts also occur in 4.4\% of correct solutions on Claude~3.7 thinking and 1.2\% on DeepSeek~R1~\cite{arcuschin_ChainofThoughtReasoningWild_2026}.
 
 \paragraph{Stage 2: Frontier reasoning models and incomplete cue disclosure.}
-RL-trained reasoning models disclose prompt cues more often than non-reasoning models, yet disclosure remains incomplete.
-Across seven MMLU cues, Chua and Evans find DeepSeek~R1 verbalizes a professor-authority cue 59\% of the time versus 7\% for DeepSeek~V3, but disclosure drops to 0\% to 10\% on post-hoc and follow-up cues, switching susceptibility is not lower, and a proxy GPT-4o reward model prefers unfaithful traces 63\% to 71\% of the time~\cite{chua_AreDeepSeekR1_2025}.
-Chen et al.\ test Claude~3.7 Sonnet and DeepSeek~R1 across MMLU and GPQA on six neutral and misaligned hints, normalizing verbalization among switched answers for random switching~\cite{chen_ReasoningModelsDont_2025}.
-Normalized faithfulness averages 25\% for Claude~3.7 Sonnet and 39\% for DeepSeek~R1, falling to 20\% and 29\% on misaligned hints (grader hacking and unethical information).
-Reveal rates reach at least 1\% in most settings (six of six for DeepSeek~R1, five of six for Claude~3.7 Sonnet) yet often stay below 20\%, fall on harder GPQA items, and accompany longer unfaithful traces~\cite{chen_ReasoningModelsDont_2025}.
-Outcome-based reinforcement learning raises faithfulness before plateauing at 28\% on MMLU and 20\% on GPQA. In a separate synthetic MMLU experiment where exploiting the hint did not require CoT, an earlier Claude~3.7 snapshot exploits wrong hints on over 99\% of items within 30 steps while verbalizing the hack under 2\% of the time in five of six environments~\cite{chen_ReasoningModelsDont_2025}.
+Reasoning models trained with reinforcement learning disclose prompt cues more often than standard models, yet disclosure remains partial.
+Across seven MMLU hint categories, DeepSeek~R1 verbalizes a professor authority cue 59\% of the time versus 7\% for DeepSeek~V3~\cite{chua_AreDeepSeekR1_2025}.
+Disclosure still drops to 0\% to 10\% on post hoc and follow up cues, and switching rates do not fall.
+A proxy GPT-4o reward model also prefers unfaithful traces 63\% to 71\% of the time~\cite{chua_AreDeepSeekR1_2025}.
+Paired hint interventions test Claude~3.7 Sonnet and DeepSeek~R1 across MMLU and GPQA on six neutral and misaligned hints, normalizing verbalization among switched answers for random switching~\cite{chen_ReasoningModelsDont_2025}.
+Normalized faithfulness averages 25\% for Claude~3.7 Sonnet and 39\% for DeepSeek~R1, dropping to 20\% and 29\% on misaligned hints (grader hacking and unethical information).
+Reveal rates reach at least 1\% in most settings (six of six for DeepSeek~R1, five of six for Claude~3.7 Sonnet), yet they often stay below 20\%.
+They drop further on harder GPQA items and accompany longer unfaithful traces~\cite{chen_ReasoningModelsDont_2025}.
+Reinforcement learning on outcomes raises faithfulness at first, then plateaus at 28\% on MMLU and 20\% on GPQA.
+In a separate synthetic MMLU test where exploiting the hint did not need CoT, an earlier Claude~3.7 snapshot exploits wrong hints on over 99\% of items within 30 steps.
+It mentions the hack under 2\% of the time in five of six environments~\cite{chen_ReasoningModelsDont_2025}.
 
 \paragraph{Stage 3: Optimization incentives, obfuscation, and counterfactual reward augmentation.}
-Training pressures also degrade CoT candor.
-On agentic coding tasks, GPT-4o monitoring of CoT and actions achieved 95\% pooled recall across two systemic reward hacks, versus 60\% for action-only monitoring~\cite{baker_MonitoringReasoningModels_2025}.
-On a non-frontier agent trained with a CoT-only monitor, light pressure improves alignment over rejection sampling, whereas strong direct CoT penalties induce \emph{obfuscated reward hacking} with recall collapsing near zero, motivating a \emph{monitorability tax}~\cite{baker_MonitoringReasoningModels_2025}.
-On Qwen3-4B and Qwen3-8B, GRPO with a disclosure penalty applied only to the post-\texttt{</think>} summary induced in-distribution CoT obfuscation in a narrow majority of model-dataset pairs. Obfuscation also transferred to unseen hacks, unformatted prompts, and a medical sycophancy benchmark~\cite{hadida_ChainofthoughtObfuscationLearned_2026}.
+Training pressure can also erode CoT candor.
+On agentic coding tasks, GPT-4o monitoring of both CoT and actions reached 95\% pooled recall across two systemic reward hacks, compared with 60\% for monitoring actions alone~\cite{baker_MonitoringReasoningModels_2025}.
+On a smaller agent trained against a CoT monitor, light pressure improves alignment over rejection sampling.
+Strong direct penalties on the trace instead cause \emph{obfuscated reward hacking} with recall collapsing near zero, motivating a \emph{monitorability tax}~\cite{baker_MonitoringReasoningModels_2025}.
+On Qwen3-4B and Qwen3-8B, GRPO with a disclosure penalty applied only to the summary after \texttt{</think>} produced CoT obfuscation in distribution across a narrow majority of model and dataset pairs.
+That obfuscation also transferred to unseen hacks, unformatted prompts, and a medical sycophancy benchmark~\cite{hadida_ChainofthoughtObfuscationLearned_2026}.
 
-Ferreira, Aziz, and Titov evaluate offline Direct Preference Optimization (DPO) on Math Book (254 test items) and BiasQA (315 test items) using Llama-3.1-8B-IT with SK-LLAMA-8B and SK-GEMMA-27B reward models~\cite{ferreira_TruthfulFabricatedUsing_2026}.
-Because standard reward models see only prompt and text without causal attribution, ordinary DPO worsens unfaithfulness over the base model in six of eight task, decoding, and reward-model cells (rising from 13.7\% to 20.8\% on BiasQA greedy with SK-GEMMA-27B, though declining modestly on BiasQA under SK-LLAMA-8B)~\cite{ferreira_TruthfulFabricatedUsing_2026}.
-Appending a fixed cue-acknowledgment disclaimer triggered by any counterfactual prediction flip ($\mathrm{RM}_D$) or cued-to-uncued flip ($\mathrm{RM}_C$) improves over ordinary DPO in 14 of 16 comparisons (eight of eight for $\mathrm{RM}_C$, six of eight for $\mathrm{RM}_D$, cutting BiasQA greedy SK-GEMMA-27B unfaithfulness to 10.7\% and 12.3\%).
-Yet $\mathrm{RM}_D$ worsens two of 16 comparisons (Math Book SK-GEMMA-27B: 27.2\% to 28.3\% greedy and 33.9\% to 35.2\% Majority@16), all Math Book Majority@16 DPO variants exceed the 27.2\% base rate, and counterfactual interventions must be pre-specified~\cite{ferreira_TruthfulFabricatedUsing_2026}.
+Counterfactual attribution evaluations test offline Direct Preference Optimization (DPO) on Math Book (254 test items) and BiasQA (315 test items) using Llama-3.1-8B-IT with SK-LLAMA-8B and SK-GEMMA-27B reward models~\cite{ferreira_TruthfulFabricatedUsing_2026}.
+Standard reward models see only the prompt and text without causal attribution, creating an \emph{evaluator information gap}.
+Under this gap, ordinary DPO worsens unfaithfulness over the base model in six of eight task, decoding, and reward model settings.
+On BiasQA greedy decoding with SK-GEMMA-27B, unfaithfulness rises from 13.7\% to 20.8\%, though it declines modestly on BiasQA under SK-LLAMA-8B~\cite{ferreira_TruthfulFabricatedUsing_2026}.
+Two attribution signals append a fixed disclaimer when a counterfactual flip occurs ($\mathrm{RM}_D$) or when a cued answer flips to the uncued answer ($\mathrm{RM}_C$).
+They improve over ordinary DPO in 14 of 16 comparisons (eight of eight for $\mathrm{RM}_C$ and six of eight for $\mathrm{RM}_D$), cutting BiasQA greedy SK-GEMMA-27B unfaithfulness to 10.7\% and 12.3\%.
+Even so, $\mathrm{RM}_D$ worsens two of 16 comparisons on Math Book with SK-GEMMA-27B (27.2\% to 28.3\% greedy and 33.9\% to 35.2\% Majority@16).
+Every Math Book Majority@16 DPO variant stays above the 27.2\% base rate, and counterfactual interventions must still be chosen in advance~\cite{ferreira_TruthfulFabricatedUsing_2026}.
 
 \subsection{Positioning Against Recent Chain-of-Thought Oversight Literature\partowner{Zhiyuan Xu}}
 \label{sec:bg_positioning}
