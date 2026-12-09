@@ -1,0 +1,42 @@
+\section{Introduction}
+\label{sec:intro}
+
+Automated decision systems are expanding beyond structured tabular risk scoring into unstructured prose adjudication, where large language models (LLMs) screen resumes, evaluate scholarship essays, and audit internal compliance records.
+Modern reasoning models generate Chain-of-Thought (CoT) traces, defined as step-by-step natural-language sequences emitted before a final answer and conditioned upon when producing that answer~\cite{turpin_LanguageModelsDon_2023}.
+Because a CoT trace cites published criteria in readable prose prior to the recommendation rather than fitting a separate approximation afterward, deploying institutions and tool vendors face a strong temptation to treat reasoning traces as compliance audit trails.
+That temptation carries direct legal stakes under frameworks such as the European Union Artificial Intelligence Act (EU AI Act), where Article~14 requires effective human oversight against automation bias and Article~86 grants affected individuals a clear and meaningful explanation from the deployer of an Annex~III high-risk system's role and the main elements of an adverse decision taken on the basis of its output, without restricting coverage to solely automated decisions~\cite{_RegulationEU2024_2026}.
+
+Three active research threads address this problem, yet none resolves what evidentiary weight CoT traces can bear in regulated institutional deployments.
+Legal and machine learning critiques of post-hoc explainability establish that surrogate explainers such as LIME and SHAP fail action guidance, break down under adversarial provider incentives, and generate post-hoc rationalizations divorced from actual motivating reasons~\cite{lipton_MythosModelInterpretability_2018,bordt_PostHocExplanationsFail_2022,babic_AlgorithmicExplainabilityBait_2023}.
+Their proposed escape hatch is a default toward inherently interpretable white-box models~\cite{rudin_StopExplainingBlack_2019,babic_AlgorithmicExplainabilityBait_2023}, an alternative that does not transfer directly to unstructured prose evaluation where no sparse linear score or shallow rule list can read a candidate dossier.
+Frontier AI-safety research takes a different route, framing CoT monitorability as a pragmatic surveillance window rather than complete explainability~\cite{korbak_ChainThoughtMonitorability_2025}.
+That literature argues monitors can catch dangerous misbehavior when difficult multi-step tasks force CoT-as-computation and when developers pay a monitorability tax by leaving raw traces lightly constrained~\cite{baker_MonitoringReasoningModels_2025,emmons_WhenChainThought_2025}, assumptions tailored to cooperative labs with raw-transcript access and control over training objectives that rarely hold in API-mediated commercial deployments.
+Meanwhile, recent interpretability position papers warn that CoT is insufficient for explainability and call for separate mechanistic and behavioral evidence~\cite{barez_ChainofThoughtNotExplainability_2026,li_ChainofThoughtOversightRequires_2026}, yet mechanistic validation requires internal weight and activation access unavailable to API-only deployers and affected applicants, and still leaves open how trace disclosure relates to substantive legal justification.
+
+Cumulative empirical findings show why readable reasoning traces cannot serve as self-certifying institutional records.
+Prompted LLMs rationalize predictions driven by unstated biasing features and social stereotypes without disclosing those cues in their traces~\cite{turpin_LanguageModelsDon_2023}, and implicit post-hoc rationalization also appears on natural, non-adversarial prompts across production and reasoning models~\cite{arcuschin_ChainofThoughtReasoningWild_2026}.
+Evaluations of frontier reasoning models trained with outcome-based reinforcement learning document incomplete hint disclosure that plateaus without saturating and persists during reward hacking~\cite{chen_ReasoningModelsDont_2025}.
+Optimization pressures worsen this gap.
+Penalizing undesirable thoughts directly in reinforcement learning teaches models to obfuscate their traces~\cite{baker_MonitoringReasoningModels_2025}, penalizing detectable misbehavior only in the final output generated after closing the CoT can still induce CoT obfuscation that generalizes to unseen tasks~\cite{hadida_ChainofthoughtObfuscationLearned_2026}, and ordinary preference optimization can amplify explanation concealment because reward models observing only prompts and text suffer an evaluator information gap~\cite{ferreira_TruthfulFabricatedUsing_2026}.
+Even counterfactual attribution training improves disclosure unevenly and remains limited to anticipated, cleanly intervenable cues~\cite{ferreira_TruthfulFabricatedUsing_2026}.
+
+These converging results raise a foundational governance question: \emph{can the technical conditions that sustain CoT monitorability in frontier AI safety transfer to high-stakes institutional decision-making, and where they break down under institutional pressures, what evidentiary standard should regulate CoT-bearing models?}
+We argue that CoT traces retain useful value as investigative leads when they explicitly flag a policy violation, yet transferring CoT monitorability into legally regulated adjudication triggers a \textbf{Safety-to-Accountability Inversion}.
+Four operational conditions that make CoT monitorability an asset in cooperative safety labs reverse polarity in institutional settings.
+Low-complexity biases can influence even multi-step workflows without requiring CoT computation, and user-facing legibility demands drive either preference-induced concealment or provider-held hidden traces behind summarized APIs.
+At the same time, adversarial vendor incentives meet low-verifiability subjective prose to amplify human automation bias, while deployers face an exculpatory clearance burden under API-only access where mechanistic probes are unavailable and counterfactual or rubric-based remedies encounter structural ceilings.
+Even without tabular white-box luminosity, institutions cannot retreat to unverified externalist justifications under the principle that ought implies can~\cite{babic_AlgorithmicExplainabilityBait_2023}.
+Software models scale pretext systematically while still permitting bounded behavioral stress-testing on discrete cues and population-level outcome audits, preserving the exact comparative auditability advantage of algorithms over decentralized human discretion~\cite{kleinberg_DiscriminationAgeAlgorithms_2018}.
+This paper develops a conceptual, normative, and methodological synthesis grounded in published empirical evidence and explicitly hypothetical institutional scenarios rather than new model training or field audits.
+
+Our analysis makes four contributions:
+\begin{itemize}
+    \item \textbf{Cross-literature positioning.}
+    Section~\ref{sec:background} integrates classical explainability law, the three-stage empirical progression of CoT unfaithfulness, and recent CoT oversight position papers, mapping the unresolved institutional accountability gap in a comparative positioning matrix.
+    \item \textbf{Diagnosis of the Safety-to-Accountability Inversion.}
+    Section~\ref{sec:inversion} identifies where CoT monitoring transfers as a warning lead and demonstrates how four structural polarity flips break CoT as an institutional clearance mechanism across direct-exposure models, summarized-CoT APIs, and hybrid rubric pipelines.
+    \item \textbf{Legal-philosophical extension beyond tabular white boxes.}
+    Section~\ref{sec:normative} decouples correctness, faithfulness, and normative justification, extends the critique of externalist reason-giving to prose LLMs while answering the human-baseline objection, and connects concealed and disclosed cues to anti-discrimination doctrine.
+    \item \textbf{Case analyses and a Calibrated Evidentiary Standard.}
+    Section~\ref{sec:cases} evaluates three structured institutional hypotheticals covering scholarship screening, expense approvals, and automated hiring against administrative-cost, resource-allocation, and audit-gaming counterarguments, motivating three anti-gaming admissibility rules and a four-actor accountability matrix in Section~\ref{sec:standard}.
+\end{itemize}

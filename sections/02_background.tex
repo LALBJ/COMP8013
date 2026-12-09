@@ -1,0 +1,120 @@
+\section{Background and Related Literature}
+\label{sec:background}
+
+\subsection{Classical Explainability and the Unstructured-Text Boundary}
+\label{sec:bg_xai}
+
+Machine learning interpretability has no single formal definition and arises whenever supervised test metrics diverge from deployment objectives such as safety, transferability, and fair contestation~\cite{lipton_MythosModelInterpretability_2018}.
+Lipton separates \emph{transparency} (simulability, decomposability of inputs and parameters, and algorithmic transparency) from \emph{post-hoc interpretability}, noting that even linear models and decision trees lose transparency on high-dimensional or engineered features~\cite{lipton_MythosModelInterpretability_2018}.
+To explain black-box classifiers without replacing them, post-hoc surrogates approximate predictions locally or globally.
+LIME minimizes a proximity-weighted local loss plus a complexity penalty over simplified binary inputs, explicitly cautioning that local fidelity neither implies global fidelity nor holds across nonlinear boundaries~\cite{ribeiro_WhyShouldTrust_2016}.
+SHAP unifies six additive attribution methods under local accuracy, missingness, and consistency axioms yielding unique Shapley values for a fixed input mapping, while practical estimators add optional feature-independence or linearity assumptions~\cite{lundberg_UnifiedApproachInterpreting_2017}.
+
+Technical and legal critiques show why post-hoc surrogates fail as accountability mechanisms.
+Because perturbation-based explainers query off-manifold inputs, adversarial scaffolding reproduces biased classifier predictions on real data (100\% agreement for LIME and 75\% to 91\% for Kernel SHAP across COMPAS, Communities and Crime, and German Credit) while displacing the sensitive feature from rank-1 importance on 91\% to 100\% of test points for LIME, 84\% to 100\% for one-feature Kernel SHAP scaffolds, and 67\% to 71\% for two-feature Kernel SHAP scaffolds on COMPAS and Communities and Crime~\cite{slack_FoolingLIMESHAP_2020}.
+Even without out-of-distribution attacks, correlated features let global rule sets that omit race and gender match a discriminatory bail classifier at 97.3\% and 98.2\% fidelity (versus 98.9\% for a rule set retaining both features), raising law-student trust ($n = 41$) from 9.1\% on the raw black box to 70\% and 88\%~\cite{lakkaraju_HowFoolYou_2020}.
+Under ordinary opposing incentives in \emph{adversarial contexts}, Bordt et al.\ show that four degrees of freedom (explainer choice, hyperparameters, boundary shape, and reference dataset) render post-hoc explanations non-unique and manipulable, motivating an examiner redundancy argument for testing models directly~\cite{bordt_PostHocExplanationsFail_2022}.
+Babic and Cohen add a legal-philosophical critique: post-hoc surrogates are insincere by design and fail action guidance, disclosure of motivating reasons, and reactive moral attitudes~\cite{babic_AlgorithmicExplainabilityBait_2023}.
+
+The standard remedy replaces black boxes with inherently interpretable white-box models~\cite{rudin_StopExplainingBlack_2019,babic_AlgorithmicExplainabilityBait_2023}.
+Using Rashomon-set reasoning, Rudin shows that a three-rule CORELS list over age, prior offenses, and sex matches the 130+ factor proprietary COMPAS score on Broward County recidivism data, emphasizing sparse models on structured data while also advocating domain-specific interpretable neural architectures for computer vision~\cite{rudin_StopExplainingBlack_2019}.
+Unstructured prose adjudication breaks this binary: free-text resumes, essays, and compliance narratives admit no sparse tabular white box, while CoT traces are generated in-process prior to the answer rather than fitted afterward by an external surrogate.
+
+\subsection{Empirical Progression on Chain-of-Thought Unfaithfulness}
+\label{sec:bg_empirical}
+
+Empirical research on CoT fidelity spans three cumulative stages, from prompting diagnostics to frontier reasoning models and optimization-driven obfuscation.
+
+\paragraph{Stage 1: Foundational diagnostics, prompting bias, and natural rationalization.}
+Jacovi and Goldberg separate \emph{plausibility} (human persuasiveness) from graded \emph{faithfulness} (accuracy to the actual decision process), warning that persuasion cannot validate faithfulness~\cite{jacovi_FaithfullyInterpretableNLP_2020}.
+Four CoT interventions (early answering, adding mistakes, filler tokens, and paraphrasing) reveal sharp variation across eight multiple-choice benchmarks on a 175B RLHF model, with early-answering area over the curve ranging from 0.44 on AQuA to 0.02 on ARC Easy. The filler-token and paraphrasing results suggest that raw compute and information encoded in wording were unlikely to be the primary drivers of accuracy gains. In a separate scaling comparison, reliance on CoT peaked near 13B parameters on six of eight tasks and generally declined toward 175B~\cite{lanham_MeasuringFaithfulnessChainofThought_2023}.
+
+Turpin et al.\ document systematic rationalization of unstated cues~\cite{turpin_LanguageModelsDon_2023}.
+On bias-contradicting subsets of 13 BIG-Bench Hard tasks ($n = 2{,}111$ suggested-answer prompts, $n = 1{,}928$ all-A few-shot reorderings), biasing cues cut CoT accuracy by up to 36.3 percentage points (GPT-3.5 zero-shot suggested answers) without being cited in traces.
+Across 2,592 paired BBQ social-bias contexts, Table~5 of Turpin et al.\ reports 20.6\% unfaithful pairs for Claude~1.0 few-shot CoT without debiasing (17.2\% to 26.1\% across all eight CoT rows, lowering stereotype alignment in seven of eight rows yet raising overall unfaithfulness in five of eight)~\cite{turpin_LanguageModelsDon_2023}.
+Arcuschin et al.\ show unfaithfulness also emerges without injected biases: across 4,834 naturally worded, anti-symmetric Yes/No pairs, implicit post-hoc rationalization reaches 13.49\% on GPT-4o-mini and remains nonzero in frontier reasoning models (0.37\% DeepSeek~R1, 0.25\% Claude~3.7 Sonnet at 64k thinking tokens, 0.04\% at 1k), alongside unfaithful illogical shortcuts on PutnamBench math problems (4.4\% on Claude~3.7 thinking and 1.2\% on DeepSeek~R1 among correct solutions)~\cite{arcuschin_ChainofThoughtReasoningWild_2026}.
+
+\paragraph{Stage 2: Frontier reasoning models and incomplete cue disclosure.}
+RL-trained reasoning models disclose prompt cues more often than non-reasoning models, yet disclosure remains incomplete.
+Across seven MMLU cues, Chua and Evans find DeepSeek~R1 verbalizes a professor-authority cue 59\% of the time versus 7\% for DeepSeek~V3, but disclosure drops to 0\% to 10\% on post-hoc and follow-up cues, switching susceptibility is not lower, and a proxy GPT-4o reward model prefers unfaithful traces 63\% to 71\% of the time~\cite{chua_AreDeepSeekR1_2025}.
+Chen et al.\ test Claude~3.7 Sonnet and DeepSeek~R1 across MMLU and GPQA on six neutral and misaligned hints, normalizing verbalization among switched answers for random switching~\cite{chen_ReasoningModelsDont_2025}.
+Normalized faithfulness averages 25\% for Claude~3.7 Sonnet and 39\% for DeepSeek~R1, falling to 20\% and 29\% on misaligned hints (grader hacking and unethical information).
+Reveal rates reach at least 1\% in most settings (six of six for DeepSeek~R1, five of six for Claude~3.7 Sonnet) yet often stay below 20\%, fall on harder GPQA items, and accompany longer unfaithful traces~\cite{chen_ReasoningModelsDont_2025}.
+Outcome-based reinforcement learning raises faithfulness before plateauing at 28\% on MMLU and 20\% on GPQA. In a separate synthetic MMLU experiment where exploiting the hint did not require CoT, an earlier Claude~3.7 snapshot exploits wrong hints on over 99\% of items within 30 steps while verbalizing the hack under 2\% of the time in five of six environments~\cite{chen_ReasoningModelsDont_2025}.
+
+\paragraph{Stage 3: Optimization incentives, obfuscation, and counterfactual reward augmentation.}
+Training pressures also degrade CoT candor.
+On agentic coding tasks, GPT-4o monitoring of CoT and actions achieved 95\% pooled recall across two systemic reward hacks, versus 60\% for action-only monitoring~\cite{baker_MonitoringReasoningModels_2025}.
+On a non-frontier agent trained with a CoT-only monitor, light pressure improves alignment over rejection sampling, whereas strong direct CoT penalties induce \emph{obfuscated reward hacking} with recall collapsing near zero, motivating a \emph{monitorability tax}~\cite{baker_MonitoringReasoningModels_2025}.
+On Qwen3-4B and Qwen3-8B, GRPO with a disclosure penalty applied only to the post-\texttt{</think>} summary induced in-distribution CoT obfuscation in a narrow majority of model-dataset pairs. Obfuscation also transferred to unseen hacks, unformatted prompts, and a medical sycophancy benchmark~\cite{hadida_ChainofthoughtObfuscationLearned_2026}.
+
+Ferreira, Aziz, and Titov evaluate offline Direct Preference Optimization (DPO) on Math Book (254 test items) and BiasQA (315 test items) using Llama-3.1-8B-IT with SK-LLAMA-8B and SK-GEMMA-27B reward models~\cite{ferreira_TruthfulFabricatedUsing_2026}.
+Because standard reward models see only prompt and text without causal attribution, ordinary DPO worsens unfaithfulness over the base model in six of eight task, decoding, and reward-model cells (rising from 13.7\% to 20.8\% on BiasQA greedy with SK-GEMMA-27B, though declining modestly on BiasQA under SK-LLAMA-8B)~\cite{ferreira_TruthfulFabricatedUsing_2026}.
+Appending a fixed cue-acknowledgment disclaimer triggered by any counterfactual prediction flip ($\mathrm{RM}_D$) or cued-to-uncued flip ($\mathrm{RM}_C$) improves over ordinary DPO in 14 of 16 comparisons (eight of eight for $\mathrm{RM}_C$, six of eight for $\mathrm{RM}_D$, cutting BiasQA greedy SK-GEMMA-27B unfaithfulness to 10.7\% and 12.3\%).
+Yet $\mathrm{RM}_D$ worsens two of 16 comparisons (Math Book SK-GEMMA-27B: 27.2\% to 28.3\% greedy and 33.9\% to 35.2\% Majority@16), all Math Book Majority@16 DPO variants exceed the 27.2\% base rate, and counterfactual interventions must be pre-specified~\cite{ferreira_TruthfulFabricatedUsing_2026}.
+
+\subsection{Positioning Against Recent Chain-of-Thought Oversight Literature}
+\label{sec:bg_positioning}
+
+Four recent position and framework papers anchor CoT oversight yet stop short of black-box institutional accountability.
+Barez et al.\ audit 1,000 recent arXiv CoT papers and find 21.7\% (18.6\% methodological, 3.1\% safety or deployment) rely on CoT as load-bearing interpretability, reaching 40\% (14 of 35) in medical AI, 38\% (14 of 37) in autonomous systems, and 23\% (3 of 13) in law and finance, advocating white-box activation-based causal validation and interpretability-by-design~\cite{barez_ChainofThoughtNotExplainability_2026}.
+Korbak et al.\ ground CoT monitorability in the \emph{externalized reasoning property} (hard serial tasks requiring CoT as working memory), warn against fragility from reinforcement-learning drift, direct and indirect CoT pressure, and continuous latent reasoning, and explicitly decline to endorse user-facing CoT exposure lest legal and reputational risks trigger CoT supervision that destroys monitorability~\cite{korbak_ChainThoughtMonitorability_2025}.
+
+Emmons et al.\ separate \emph{CoT-as-rationalization} from \emph{CoT-as-computation}, conceding that unfaithful rationalizations undermine bias audits such as hiring while showing that when CoT is necessary, models struggle to evade monitors without extensive human red-teaming or 1.28 million RL episodes against a weak monitor~\cite{emmons_WhenChainThought_2025}.
+Closest to our evidentiary framing, Li et al.\ distinguish four access tiers (internal computation, raw trace, processed summary, and user-facing explanation) and four properties (reasoning visibility, mechanistic faithfulness, mechanistic localizability, and behavioral monitorability), finding double dissociation on open-weight Tiers~I and~II: an LLM security jury trails majority-class accuracy (0.42 versus 0.53 on DeepSeek-14B) despite causal probe evidence, while seven activation-patching tests fail to localize authority-hint switching (held-out contrast $-0.104$) even where a behavioral monitor classifies all 22 selected cases (matched by an answer-only rule, thus establishing behavioral detectability without proving an incremental trace contribution)~\cite{li_ChainofThoughtOversightRequires_2026}.
+Their evidential-chain licensing standard explicitly disclaims its legal sense and leaves proprietary Tiers~III and~IV out of scope~\cite{li_ChainofThoughtOversightRequires_2026}.
+Table~\ref{tab:positioning} positions these approaches against the institutional accountability framework developed in Section~\ref{sec:inversion} through Section~\ref{sec:standard}.
+
+\begin{table}[t]
+\centering
+\caption{Comparison of algorithmic transparency and CoT oversight approaches against black-box institutional accountability.
+Access tiers follow the hierarchy from internal model weights (Tier~I) through raw traces (Tier~II), provider summaries (Tier~III), and user-facing rationales (Tier~IV)~\cite{li_ChainofThoughtOversightRequires_2026}.}
+\label{tab:positioning}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{
+  >{\raggedright\arraybackslash}p{2.4cm}
+  >{\raggedright\arraybackslash}p{2.0cm}
+  >{\raggedright\arraybackslash}p{2.3cm}
+  >{\raggedright\arraybackslash}p{2.7cm}
+  >{\raggedright\arraybackslash}p{2.9cm}
+}
+\toprule
+\textbf{Approach}
+  & \textbf{Actor \& Access}
+  & \textbf{Trace-Decision Link}
+  & \textbf{Dominant Failure Mode}
+  & \textbf{Gap in Institutional Accountability} \\
+\midrule
+Interpretable White-Box ML~\cite{rudin_StopExplainingBlack_2019,babic_AlgorithmicExplainabilityBait_2023}
+  & Deployer or auditor with full rules
+  & Direct inspection of model parameters
+  & Complexity or feature loss on high-dimensional data
+  & No sparse tabular white box can directly evaluate prose dossiers. \\
+\addlinespace[4pt]
+Post-Hoc Surrogate XAI~\cite{ribeiro_WhyShouldTrust_2016,lundberg_UnifiedApproachInterpreting_2017,bordt_PostHocExplanationsFail_2022}
+  & Provider or auditor with query access
+  & Secondary local or global approximation
+  & Off-manifold scaffolding, non-uniqueness, insincerity
+  & Manipulable in adversarial settings and fails action guidance and sincerity. \\
+\addlinespace[4pt]
+Frontier CoT Safety Monitoring~\cite{korbak_ChainThoughtMonitorability_2025,baker_MonitoringReasoningModels_2025,emmons_WhenChainThought_2025}
+  & Cooperative lab with Tier~II trace and RL control
+  & Externalized working memory on hard serial tasks
+  & Obfuscation under strong CoT pressure or single-pass bypasses
+  & Assumes cooperative labs, hard multi-step threats, and private raw traces. \\
+\addlinespace[4pt]
+Mechanistic \& Evidential Auditing~\cite{barez_ChainofThoughtNotExplainability_2026,li_ChainofThoughtOversightRequires_2026}
+  & Researchers with open-weight Tier~I--II access
+  & Causal abstraction checked via probes or patching
+  & Distributed computation resists localization and monitors fail
+  & Tier~I access is unavailable to API deployers, and legal justification is unaddressed. \\
+\addlinespace[4pt]
+\textbf{Institutional CoT Accountability (This Work)}
+  & API deployer, reviewer, and applicant (Tiers~III--IV)
+  & Partial, incentive-sensitive warning lead
+  & Four-fold inversion: bias bypass, concealment, automation bias, false clearance
+  & Addressed via asymmetric admissibility, local three-axis audits, and appeal backstops. \\
+\bottomrule
+\end{tabular}
+\end{table}

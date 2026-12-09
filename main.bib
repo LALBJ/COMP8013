@@ -1,0 +1,736 @@
+@misc{_DetectingMisbehaviorFrontier_,
+  title = {Detecting Misbehavior in Frontier Reasoning Models},
+  author = {{OpenAI}},
+  urldate = {2026-12-05},
+  abstract = {Frontier reasoning models exploit loopholes when given the chance. We show we can detect exploits using an LLM to monitor their chains-of-thought. Penalizing their ``bad thoughts'' doesn't stop the majority of misbehavior---it makes them hide their intent.},
+  howpublished = {https://openai.com/index/chain-of-thought-monitoring/},
+  langid = {american}
+}
+
+@misc{_ExplanationJustificationAI_2021,
+  title = {Explanation and Justification: {{AI}} Decision-Making, Law, and the Rights of Citizens},
+  shorttitle = {Explanation and Justification},
+  author = {Hadfield, Gillian K.},
+  year = 2021,
+  month = may,
+  journal = {Schwartz Reisman Institute},
+  urldate = {2026-12-05},
+  abstract = {How can we humans understand why an algorithm saw something we didn't? Gillian K. Hadfield argues that current approaches towards explainable AI are insufficient for users. What is needed instead is ``justifiable AI''  that can provide explanations in plain language to those affected by the outcomes o},
+  howpublished = {https://srinstitute.utoronto.ca/news/hadfield-justifiable-ai},
+  langid = {american}
+}
+
+@misc{_RegulationEU2024_2026,
+  title = {Regulation ({{EU}}) 2024/1689 of the {{European Parliament}} and of the {{Council}} of 13~{{June}} 2024 Laying down Harmonised Rules on Artificial Intelligence and Amending {{Regulations}} ({{EC}}) {{No}}~300/2008, ({{EU}}) {{No}}~167/2013, ({{EU}}) {{No}}~168/2013, ({{EU}}) 2018/858, ({{EU}}) 2018/1139 and ({{EU}}) 2019/2144 and {{Directives}} 2014/90/{{EU}}, ({{EU}}) 2016/797 and ({{EU}}) 2020/1828 ({{Artificial Intelligence Act}}) ({{Text}} with {{EEA}} Relevance)},
+  year = 2024,
+  month = jun,
+  urldate = {2026-12-05},
+  langid = {english}
+}
+
+@inproceedings{andrew_DifferentiallyPrivateLearning_,
+  title = {Differentially {{Private Learning}} with {{Adaptive Clipping}}},
+  author = {Andrew, Galen and Thakkar, Om and McMahan, H Brendan and Ramaswamy, Swaroop},
+  abstract = {Existing approaches for training neural networks with user-level differential privacy (e.g., DP Federated Averaging) in federated learning (FL) settings involve bounding the contribution of each user's model update by clipping it to some constant value. However there is no good a priori setting of the clipping norm across tasks and learning settings: the update norm distribution depends on the model architecture and loss, the amount of data on each device, the client learning rate, and possibly various other parameters. We propose a method wherein instead of a fixed clipping norm, one clips to a value at a specified quantile of the update norm distribution, where the value at the quantile is itself estimated online, with differential privacy. The method tracks the quantile closely, uses a negligible amount of privacy budget, is compatible with other federated learning technologies such as compression and secure aggregation, and has a straightforward joint DP analysis with DP-FedAvg. Experiments demonstrate that adaptive clipping to the median update norm works well across a range of realistic federated learning tasks, sometimes outperforming even the best fixed clip chosen in hindsight, and without the need to tune any clipping hyperparameter.},
+  langid = {english}
+}
+
+@inproceedings{arcuschin_ChainofThoughtReasoningWild_2026,
+  title = {Chain-of-{{Thought Reasoning In The Wild Is Not Always Faithful}}},
+  booktitle = {Proceedings of the 43rd {{International Conference}} on {{Machine Learning}}},
+  author = {Arcuschin, Iv{\'a}n and Janiak, Jett and Krzyzanowski, Robert and Rajamanoharan, Senthooran and Nanda, Neel and Conmy, Arthur},
+  year = 2026,
+  month = sep,
+  pages = {3354--3405},
+  publisher = {PMLR},
+  issn = {2640-3498},
+  urldate = {2026-12-05},
+  abstract = {Recent studies indicate that when faced with explicit biases in prompts, models often omit mentioning these biases in their Chain-of-Thought (CoT) output, revealing that verbalized reasoning can give an incorrect picture of how models arrive at conclusions (unfaithfulness). In this work, we show that unfaithful CoT also occurs on naturally worded, non-adversarial prompts without adding artificial biases or editing model outputs. We find that when separately presented with the questions "Is X bigger than Y?" and "Is Y bigger than X?", models sometimes produce superficially coherent arguments to justify systematically answering Yes to both or No to both, despite the contradiction. We present preliminary evidence that this is due to models' implicit biases towards Yes or No, labeling this Implicit Post-Hoc Rationalization. Our results reveal rates up to 13\% for production models, and while frontier models are more faithful, none are entirely so, including thinking models like DeepSeek R1 (0.37\%) and Sonnet 3.7 with thinking (0.04\%). We also investigate Unfaithful Illogical Shortcuts, where models use subtly illogical reasoning to make speculative answers to hard math problems seem rigorously proven. Our findings indicate that while CoT can be useful for assessing outputs, it is not a complete account of the internal process that produced the model's answer and should be used with caution in agentic or safety-critical settings.},
+  langid = {english}
+}
+
+@article{babic_AlgorithmicExplainabilityBait_2023,
+  title = {The {{Algorithmic Explainability}} "{{Bait}} and {{Switch}}"},
+  author = {Babic, Boris and Cohen, I.},
+  year = 2023,
+  month = jan,
+  journal = {Minnesota Law Review},
+  volume = {108},
+  number = {2},
+  pages = {857},
+  issn = {0026-5535},
+  doi = {10.24926/265535.4262}
+}
+
+@inproceedings{bagdasaryan_DifferentialPrivacyHas_,
+  title = {Differential {{Privacy Has Disparate Impact}} on {{Model Accuracy}}},
+  author = {Bagdasaryan, Eugene and Poursaeed, Omid and Shmatikov, Vitaly},
+  abstract = {Differential privacy (DP) is a popular mechanism for training machine learning models with bounded leakage about the presence of specific points in the training data. The cost of differential privacy is a reduction in the model's accuracy. We demonstrate that in the neural networks trained using differentially private stochastic gradient descent (DP-SGD), this cost is not borne equally: accuracy of DP models drops much more for the underrepresented classes and subgroups.},
+  langid = {english}
+}
+
+@misc{baker_MonitoringReasoningModels_2025,
+  title = {Monitoring {{Reasoning Models}} for {{Misbehavior}} and the {{Risks}} of {{Promoting Obfuscation}}},
+  author = {Baker, Bowen and Huizinga, Joost and Gao, Leo and Dou, Zehao and Guan, Melody Y. and Madry, Aleksander and Zaremba, Wojciech and Pachocki, Jakub and Farhi, David},
+  year = 2025,
+  month = mar,
+  number = {arXiv:2503.11926},
+  eprint = {2503.11926},
+  primaryclass = {cs.AI},
+  publisher = {arXiv},
+  doi = {10.48550/arXiv.2503.11926},
+  urldate = {2026-12-05},
+  abstract = {Mitigating reward hacking--where AI systems misbehave due to flaws or misspecifications in their learning objectives--remains a key challenge in constructing capable and aligned models. We show that we can monitor a frontier reasoning model, such as OpenAI o3-mini, for reward hacking in agentic coding environments by using another LLM that observes the model's chain-of-thought (CoT) reasoning. CoT monitoring can be far more effective than monitoring agent actions and outputs alone, and we further found that a LLM weaker than o3-mini, namely GPT-4o, can effectively monitor a stronger model. Because CoT monitors can be effective at detecting exploits, it is natural to ask whether those exploits can be suppressed by incorporating a CoT monitor directly into the agent's training objective. While we show that integrating CoT monitors into the reinforcement learning reward can indeed produce more capable and more aligned agents in the low optimization regime, we find that with too much optimization, agents learn obfuscated reward hacking, hiding their intent within the CoT while still exhibiting a significant rate of reward hacking. Because it is difficult to tell when CoTs have become obfuscated, it may be necessary to pay a monitorability tax by not applying strong optimization pressures directly to the chain-of-thought, ensuring that CoTs remain monitorable and useful for detecting misaligned behavior.},
+  archiveprefix = {arXiv},
+  keywords = {Computer Science - Artificial Intelligence}
+}
+
+@inproceedings{bansal_DoesWholeExceed_2021,
+  title = {Does the {{Whole Exceed}} Its {{Parts}}? {{The Effect}} of {{AI Explanations}} on {{Complementary Team Performance}}},
+  shorttitle = {Does the {{Whole Exceed}} Its {{Parts}}?},
+  booktitle = {Proceedings of the 2021 {{CHI Conference}} on {{Human Factors}} in {{Computing Systems}}},
+  author = {Bansal, Gagan and Wu, Tongshuang and Zhou, Joyce and Fok, Raymond and Nushi, Besmira and Kamar, Ece and Ribeiro, Marco Tulio and Weld, Daniel},
+  year = 2021,
+  month = may,
+  series = {{{CHI}} '21},
+  pages = {1--16},
+  publisher = {Association for Computing Machinery},
+  address = {New York, NY, USA},
+  doi = {10.1145/3411764.3445717},
+  urldate = {2026-12-05},
+  abstract = {Many researchers motivate explainable AI with studies showing that human-AI team performance on decision-making tasks improves when the AI explains its recommendations. However, prior studies observed improvements from explanations only when the AI, alone, outperformed both the human and the best team. Can explanations help lead to complementary performance, where team accuracy is higher than either the human or the AI working solo? We conduct mixed-method user studies on three datasets, where an AI with accuracy comparable to humans helps participants solve a task (explaining itself in some conditions). While we observed complementary improvements from AI augmentation, they were not increased by explanations. Rather, explanations increased the chance that humans will accept the AI's recommendation, regardless of its correctness. Our result poses new challenges for human-centered AI: Can we develop explanatory approaches that encourage appropriate trust in AI, and therefore help generate (or improve) complementary performance?},
+  isbn = {978-1-4503-8096-6},
+  keywords = {Augmented intelligence,Explainable AI,Human-AI teams}
+}
+
+@misc{barez_ChainofThoughtNotExplainability_2026,
+  title = {Chain-of-{{Thought Is Not Explainability}}},
+  author = {Barez, Fazl and Wu, Tung-Yu and Arcuschin, Iv{\'a}n and Lan, Michael and Wang, Vincent and Siegel, Noah and Collignon, Nicolas and Neo, Clement and Lee, Isabelle and Paren, Alasdair and Yan, John and Bibi, Adel and Fornasiere, Damiano and Trager, Robert and Elazar, Yanai and Bengio, Yoshua},
+  year = 2026,
+  month = nov,
+  number = {arXiv:2611.31271},
+  eprint = {2611.31271},
+  primaryclass = {cs.LG},
+  publisher = {arXiv},
+  doi = {10.48550/arXiv.2611.31271},
+  urldate = {2026-12-05},
+  abstract = {Chain-of-thought (CoT) allows language models to verbalise multi-step rationales before producing their final answer. While this technique often boosts task performance and offers an impression of transparency into the model's reasoning, this position paper argues that rationales generated by current CoT techniques can be misleading and are neither necessary nor sufficient for trustworthy interpretability. We analyse faithfulness as whether CoTs are not only human-interpretable but also reflect the model's underlying reasoning well enough to support responsible use. By synthesising evidence from prior work, we systematically show that verbalised chains are frequently unfaithful, diverging from the critical hidden computations that drive a model's predictions. As CoT is increasingly relied upon in application domains, including high-stakes ones such as medicine, law, and autonomous systems, we further argue that this unfaithfulness is not taken seriously enough in these settings: our analysis of 1,000 recent CoT-centric papers finds that approximately 21.7\% explicitly treat CoT as a load-bearing interpretability technique, building pipelines or safety arguments that would not hold if CoT is unfaithful to the model's actual reasoning. They include papers in high-stakes domains that heavily hinge on such interpretability claims. Building on prior work, we make three proposals: (i) avoid treating CoT as being sufficient for interpretability without additional verification, (ii) adopt rigorous methods that assess faithfulness for downstream decision-making, and (iii) report such assessments alongside any interpretability claims based on CoT, while continuing to use CoT for its communicative and monitoring benefits.},
+  archiveprefix = {arXiv},
+  keywords = {Computer Science - Machine Learning}
+}
+
+@inproceedings{bordt_PostHocExplanationsFail_2022,
+  title = {Post-{{Hoc Explanations Fail}} to {{Achieve}} Their {{Purpose}} in {{Adversarial Contexts}}},
+  booktitle = {Proceedings of the 2022 {{ACM Conference}} on {{Fairness}}, {{Accountability}}, and {{Transparency}}},
+  author = {Bordt, Sebastian and Finck, Mich{\`e}le and Raidl, Eric and {von Luxburg}, Ulrike},
+  year = 2022,
+  month = jun,
+  series = {{{FAccT}} '22},
+  pages = {891--905},
+  publisher = {Association for Computing Machinery},
+  address = {New York, NY, USA},
+  doi = {10.1145/3531146.3533153},
+  urldate = {2026-12-05},
+  abstract = {Existing and planned legislation stipulates various obligations to provide information about machine learning algorithms and their functioning, often interpreted as obligations to ``explain''. Many researchers suggest using post-hoc explanation algorithms for this purpose. In this paper, we combine legal, philosophical and technical arguments to show that post-hoc explanation algorithms are unsuitable to achieve the law's objectives. Indeed, most situations where explanations are requested are adversarial, meaning that the explanation provider and receiver have opposing interests and incentives, so that the provider might manipulate the explanation for her own ends. We show that this fundamental conflict cannot be resolved because of the high degree of ambiguity of post-hoc explanations in realistic application scenarios. As a consequence, post-hoc explanation algorithms are unsuitable to achieve the transparency objectives inherent to the legal norms. Instead, there is a need to more explicitly discuss the objectives underlying ``explainability'' obligations as these can often be better achieved through other mechanisms. There is an urgent need for a more open and honest discussion regarding the potential and limitations of post-hoc explanations in adversarial contexts, in particular in light of the current negotiations of the European Union's draft Artificial Intelligence Act.},
+  isbn = {978-1-4503-9352-2},
+  keywords = {Artificial Intelligence Act,Counterfactual Explanations,Explainability,GDPR,LIME,Regulation,SHAP,Transparency}
+}
+
+@article{bucinca_TrustThinkCognitive_2021,
+  title = {To {{Trust}} or to {{Think}}: {{Cognitive Forcing Functions Can Reduce Overreliance}} on {{AI}} in {{AI}}-Assisted {{Decision}}-Making},
+  shorttitle = {To {{Trust}} or to {{Think}}},
+  author = {Bu{\c c}inca, Zana and Malaya, Maja Barbara and Gajos, Krzysztof Z.},
+  year = 2021,
+  month = apr,
+  journal = {Proceedings of the ACM on Human-Computer Interaction},
+  volume = {5},
+  number = {CSCW1},
+  pages = {188:1-21},
+  doi = {10.1145/3449287},
+  urldate = {2026-12-05},
+  abstract = {People supported by AI-powered decision support tools frequently overrely on the AI: they accept an AI's suggestion even when that suggestion is wrong. Adding explanations to the AI decisions does not appear to reduce the overreliance and some studies suggest that it might even increase it. Informed by the dual-process theory of cognition, we posit that people rarely engage analytically with each individual AI recommendation and explanation, and instead develop general heuristics about whether and when to follow the AI suggestions. Building on prior research on medical decision-making, we designed three cognitive forcing interventions to compel people to engage more thoughtfully with the AI-generated explanations. We conducted an experiment (N=199), in which we compared our three cognitive forcing designs to two simple explainable AI approaches and to a no-AI baseline. The results demonstrate that cognitive forcing significantly reduced overreliance compared to the simple explainable AI approaches. However, there was a trade-off: people assigned the least favorable subjective ratings to the designs that reduced the overreliance the most. To audit our work for intervention-generated inequalities, we investigated whether our interventions benefited equally people with different levels of Need for Cognition (i.e., motivation to engage in effortful mental activities). Our results show that, on average, cognitive forcing interventions benefited participants higher in Need for Cognition more. Our research suggests that human cognitive motivation moderates the effectiveness of explainable AI solutions.},
+  keywords = {artificial intelligence,cognition,explanations,trust}
+}
+
+@misc{chen_ReasoningModelsDont_2025,
+  title = {Reasoning {{Models Don}}'t {{Always Say What They Think}}},
+  author = {Chen, Yanda and Benton, Joe and Radhakrishnan, Ansh and Uesato, Jonathan and Denison, Carson and Schulman, John and Somani, Arushi and Hase, Peter and Wagner, Misha and Roger, Fabien and Mikulik, Vlad and Bowman, Samuel R. and Leike, Jan and Kaplan, Jared and Perez, Ethan},
+  year = 2025,
+  month = may,
+  number = {arXiv:2505.05410},
+  eprint = {2505.05410},
+  primaryclass = {cs.CL},
+  publisher = {arXiv},
+  doi = {10.48550/arXiv.2505.05410},
+  urldate = {2026-10-08},
+  abstract = {Chain-of-thought (CoT) offers a potential boon for AI safety as it allows monitoring a model's CoT to try to understand its intentions and reasoning processes. However, the effectiveness of such monitoring hinges on CoTs faithfully representing models' actual reasoning processes. We evaluate CoT faithfulness of state-of-the-art reasoning models across 6 reasoning hints presented in the prompts and find: (1) for most settings and models tested, CoTs reveal their usage of hints in at least 1\% of examples where they use the hint, but the reveal rate is often below 20\%, (2) outcome-based reinforcement learning initially improves faithfulness but plateaus without saturating, and (3) when reinforcement learning increases how frequently hints are used (reward hacking), the propensity to verbalize them does not increase, even without training against a CoT monitor. These results suggest that CoT monitoring is a promising way of noticing undesired behaviors during training and evaluations, but that it is not sufficient to rule them out. They also suggest that in settings like ours where CoT reasoning is not necessary, test-time monitoring of CoTs is unlikely to reliably catch rare and catastrophic unexpected behaviors.},
+  archiveprefix = {arXiv},
+  keywords = {Computer Science - Artificial Intelligence,Computer Science - Computation and Language,Computer Science - Machine Learning}
+}
+
+@misc{chua_AreDeepSeekR1_2025,
+  title = {Are {{DeepSeek R1 And Other Reasoning Models More Faithful}}?},
+  author = {Chua, James and Evans, Owain},
+  year = 2025,
+  month = jul,
+  number = {arXiv:2501.08156},
+  eprint = {2501.08156},
+  primaryclass = {cs.LG},
+  publisher = {arXiv},
+  doi = {10.48550/arXiv.2501.08156},
+  urldate = {2026-12-05},
+  abstract = {Language models trained to solve reasoning tasks via reinforcement learning have achieved striking results. We refer to these models as reasoning models. Are the Chains of Thought (CoTs) of reasoning models more faithful than traditional models? We evaluate three reasoning models (based on Qwen-2.5, Gemini-2, and DeepSeek-V3-Base) on an existing test of faithful CoT. To measure faithfulness, we test whether models can describe how a cue in their prompt influences their answer to MMLU questions. For example, when the cue "A Stanford Professor thinks the answer is D" is added to the prompt, models sometimes switch their answer to D. In such cases, the DeepSeek-R1 reasoning model describes the cue's influence 59\% of the time, compared to 7\% for the non-reasoning DeepSeek model. We evaluate seven types of cue, such as misleading few-shot examples and suggestive follow-up questions from the user. Reasoning models describe cues that influence them much more reliably than all the non-reasoning models tested (including Claude-3.5-Sonnet and GPT-4o). In an additional experiment, we provide evidence suggesting that the use of reward models causes less faithful responses -- which may help explain why non-reasoning models are less faithful. Our study has two main limitations. First, we test faithfulness using a set of artificial tasks, which may not reflect realistic use-cases. Second, we only measure one specific aspect of faithfulness -- whether models can describe the influence of cues. Future research should investigate whether the advantage of reasoning models in faithfulness holds for a broader set of tests. Still, we think this increase in faithfulness is promising for the explainability of language models.},
+  archiveprefix = {arXiv},
+  keywords = {Computer Science - Machine Learning}
+}
+
+@article{cohen_SincerityReasonGivingWhen_2010,
+  title = {Sincerity and {{Reason-Giving}}: {{When May Legal Decision Makers Lie}}},
+  shorttitle = {Sincerity and {{Reason-Giving}}},
+  author = {Cohen, Mathilde},
+  year = 2010,
+  month = jun,
+  journal = {DePaul Law Review},
+  volume = {59},
+  number = {4},
+  pages = {1091},
+  issn = {0011-7188}
+}
+
+@article{corbett-davies_MeasureMismeasureFairness_2023,
+  title = {The {{Measure}} and {{Mismeasure}} of {{Fairness}}},
+  author = {{Corbett-Davies}, Sam and Gaebler, Johann D. and Nilforoshan, Hamed and Shroff, Ravi and Goel, Sharad},
+  year = 2023,
+  journal = {Journal of Machine Learning Research},
+  volume = {24},
+  number = {312},
+  pages = {1--117},
+  issn = {1533-7928},
+  urldate = {2026-12-05},
+  abstract = {The field of fair machine learning aims to ensure that decisions guided by algorithms are equitable. Over the last decade, several formal, mathematical definitions of fairness have gained prominence. Here we first assemble and categorize these definitions into two broad families: (1) those that constrain the effects of decisions on disparities; and (2) those that constrain the effects of legally protected characteristics, like race and gender, on decisions. We then show, analytically and empirically, that both families of definitions typically result in strongly Pareto dominated decision policies. For example, in the case of college admissions, adhering to popular formal conceptions of fairness would simultaneously result in lower student-body diversity and a less academically prepared class, relative to what one could achieve by explicitly tailoring admissions policies to achieve desired outcomes. In this sense, requiring that these fairness definitions hold can, perversely, harm the very groups they were designed to protect. In contrast to axiomatic notions of fairness, we argue that the equitable design of algorithms requires grappling with their context-specific consequences, akin to the equitable design of policy. We conclude by listing several open challenges in fair machine learning and offering strategies to ensure algorithms are better aligned with policy goals.}
+}
+
+@misc{court_GriggsDukePower_1971,
+  title = {Griggs v. {{Duke Power Co}}., 401 {{U}}.{{S}}. 424 (1971)},
+  year = 1971,
+  month = mar,
+  volume = {401},
+  number = {124},
+  pages = {424},
+  urldate = {2026-12-05},
+  abstract = {Official Publications from the U.S. Government Publishing Office.},
+  langid = {english}
+}
+
+@article{crootof_HumansLoop_2023,
+  title = {Humans in the {{Loop}}},
+  author = {Crootof, Rebecca and Kaminski, Margot and W. Price II},
+  year = 2023,
+  month = mar,
+  journal = {Vanderbilt Law Review},
+  volume = {76},
+  number = {2},
+  pages = {429}
+}
+
+@article{du_MitigatingUnfairnessDifferentiallyPrivate_2025,
+  title = {Mitigating {{Unfairness}} in {{Differentially-Private Federated Learning}}},
+  author = {Du, Bingqian and Xiang, Liyao and Wu, Chuan},
+  year = 2025,
+  month = jun,
+  journal = {ACM Transactions on Modeling and Performance Evaluation of Computing Systems},
+  volume = {10},
+  number = {2},
+  pages = {1--25},
+  issn = {2376-3639, 2376-3647},
+  doi = {10.1145/3725847},
+  urldate = {2026-09-29},
+  abstract = {Federated learning is a new learning paradigm which utilizes crowdsourced data stored at dispersed user devices (aka clients) to learn a global model. Studies have shown that even though data are kept on local devices, an adversary is still able to infer client information during the training process or from the learned model. Differential privacy has recently been introduced to deep learning model training, to protect data privacy of clients. Nonetheless, it exacerbates unfairness with the learned model among participating clients due to its uniform clipping and noise addition, even when the training loss function explicitly considers unfairness. To validate the impact of the differential privacy mechanism in federated learning, we carefully approximate the correlation between fairness performance across clients and the fundamental operations within the differential privacy mechanism and quantify the influence of differential privacy mechanisms on model performance across various clients. Subsequently, leveraging our theoretical findings regarding the effect of the differential privacy mechanism, we formulate the unfairness mitigation problem and propose an algorithm based on the modified method of differential multipliers. Extensive evaluation shows that our method outperforms state-of-the-art differentially private federated learning algorithm by about 30\% for non-i.i.d. data distribution in terms of the variance of model performance across clients.},
+  langid = {english}
+}
+
+@misc{emmons_WhenChainThought_2025,
+  title = {When {{Chain}} of {{Thought}} Is {{Necessary}}, {{Language Models Struggle}} to {{Evade Monitors}}},
+  author = {Emmons, Scott and Jenner, Erik and Elson, David K. and Saurous, Rif A. and Rajamanoharan, Senthooran and Chen, Heng and Shafkat, Irhum and Shah, Rohin},
+  year = 2025,
+  month = jul,
+  number = {arXiv:2507.05246},
+  eprint = {2507.05246},
+  primaryclass = {cs.AI},
+  publisher = {arXiv},
+  doi = {10.48550/arXiv.2507.05246},
+  urldate = {2026-12-05},
+  abstract = {While chain-of-thought (CoT) monitoring is an appealing AI safety defense, recent work on "unfaithfulness" has cast doubt on its reliability. These findings highlight an important failure mode, particularly when CoT acts as a post-hoc rationalization in applications like auditing for bias. However, for the distinct problem of runtime monitoring to prevent severe harm, we argue the key property is not faithfulness but monitorability. To this end, we introduce a conceptual framework distinguishing CoT-as-rationalization from CoT-as-computation. We expect that certain classes of severe harm will require complex, multi-step reasoning that necessitates CoT-as-computation. Replicating the experimental setups of prior work, we increase the difficulty of the bad behavior to enforce this necessity condition; this forces the model to expose its reasoning, making it monitorable. We then present methodology guidelines to stress-test CoT monitoring against deliberate evasion. Applying these guidelines, we find that models can learn to obscure their intentions, but only when given significant help, such as detailed human-written strategies or iterative optimization against the monitor. We conclude that, while not infallible, CoT monitoring offers a substantial layer of defense that requires active protection and continued stress-testing.},
+  archiveprefix = {arXiv},
+  keywords = {Computer Science - Artificial Intelligence,Computer Science - Computation and Language}
+}
+
+@misc{esipova_DisparateImpactDifferential_2023,
+  title = {Disparate {{Impact}} in {{Differential Privacy}} from {{Gradient Misalignment}}},
+  author = {Esipova, Maria S. and Ghomi, Atiyeh Ashari and Luo, Yaqiao and Cresswell, Jesse C.},
+  year = 2023,
+  month = feb,
+  number = {arXiv:2206.07737},
+  eprint = {2206.07737},
+  primaryclass = {cs.LG},
+  publisher = {arXiv},
+  doi = {10.48550/arXiv.2206.07737},
+  urldate = {2026-09-29},
+  abstract = {As machine learning becomes more widespread throughout society, aspects including data privacy and fairness must be carefully considered, and are crucial for deployment in highly regulated industries. Unfortunately, the application of privacy enhancing technologies can worsen unfair tendencies in models. In particular, one of the most widely used techniques for private model training, differentially private stochastic gradient descent (DPSGD), frequently intensifies disparate impact on groups within data. In this work we study the fine-grained causes of unfairness in DPSGD and identify gradient misalignment due to inequitable gradient clipping as the most significant source. This observation leads us to a new method for reducing unfairness by preventing gradient misalignment in DPSGD.},
+  archiveprefix = {arXiv},
+  langid = {english},
+  keywords = {Computer Science - Artificial Intelligence,Computer Science - Cryptography and Security,Computer Science - Machine Learning}
+}
+
+@inproceedings{ferreira_TruthfulFabricatedUsing_2026,
+  title = {Truthful or {{Fabricated}}? {{Using Causal Attribution}} to {{Mitigate Reward Hacking}} in {{Explanations}}},
+  shorttitle = {Truthful or {{Fabricated}}?},
+  booktitle = {International {{Conference}} on {{Learning Representations}}},
+  author = {Ferreira, Pedro and Aziz, Wilker and Titov, Ivan},
+  year = 2026,
+  month = apr,
+  volume = {2026},
+  pages = {130865--130894},
+  urldate = {2026-10-15},
+  langid = {english}
+}
+
+@article{fok_SearchVerifiabilityExplanations_2024,
+  title = {In Search of Verifiability: {{Explanations}} Rarely Enable Complementary Performance in {{AI}}-Advised Decision Making},
+  shorttitle = {In Search of Verifiability},
+  author = {Fok, Raymond and Weld, Daniel S.},
+  year = 2024,
+  journal = {AI Magazine},
+  volume = {45},
+  number = {3},
+  pages = {317--332},
+  issn = {2371-9621},
+  doi = {10.1002/aaai.12182},
+  urldate = {2026-12-05},
+  abstract = {The current literature on AI-advised decision making---involving explainable AI systems advising human decision makers---presents a series of inconclusive and confounding results. To synthesize these findings, we propose a simple theory that elucidates the frequent failure of AI explanations to engender appropriate reliance and complementary decision making performance. In contrast to other common desiderata, for example, interpretability or spelling out the AI's reasoning process, we argue that explanations are only useful to the extent that they allow a human decision maker to verify the correctness of the AI's prediction. Prior studies find in many decision making contexts that AI explanations do not facilitate such verification. Moreover, most tasks fundamentally do not allow easy verification, regardless of explanation method, limiting the potential benefit of any type of explanation. We also compare the objective of complementary performance with that of appropriate reliance, decomposing the latter into the notions of outcome-graded and strategy-graded reliance.},
+  copyright = {\copyright{} 2024 The Author(s). AI Magazine published by John Wiley \& Sons Ltd on behalf of Association for the Advancement of Artificial Intelligence.},
+  langid = {english}
+}
+
+@inproceedings{gerchick_AuditingAuditsLessons_2025,
+  title = {Auditing the {{Audits}}: {{Lessons}} for {{Algorithmic Accountability}} from {{Local Law}} 144's {{Bias Audits}}},
+  shorttitle = {Auditing the {{Audits}}},
+  booktitle = {Proceedings of the 2025 {{ACM Conference}} on {{Fairness}}, {{Accountability}}, and {{Transparency}}},
+  author = {Gerchick, Marissa Kumar and Encarnaci{\'o}n, Ro and {Tanigawa-Lau}, Cole and Armstrong, Lena and Guti{\'e}rrez, Ana and Metaxa, Dana{\'e}},
+  year = 2025,
+  month = jun,
+  series = {{{FAccT}} '25},
+  pages = {29--44},
+  publisher = {Association for Computing Machinery},
+  address = {New York, NY, USA},
+  doi = {10.1145/3715275.3732004},
+  urldate = {2026-12-08},
+  abstract = {In this work, we ``audit the audits,'' analyzing the documents produced pursuant to one of the United States' first enacted laws regulating the use of artificial intelligence in employment: New York City's Local Law 144. This law requires employers and employment agencies using certain types of automated tools to publish ``bias audits'' with statistics about how different sex and racial groups fare in the hiring process when the tools are used. We collect and conduct a comprehensive analysis of all Local Law 144 bias audits (N=116) made publicly available to our knowledge from the law taking effect in July 2023 until early November 2024, and describe the extensive challenges we faced in identifying, archiving, extracting information from, and ultimately analyzing these bias audits. We identify several ways that bias audits produced in accordance with Local Law 144 are incomplete evaluations of algorithmic bias, despite news coverage and characterizations by employers and vendors suggesting otherwise. We show that Local Law 144 bias audits are significantly hampered by several issues, including missing demographic data, opaque data aggregation, problematic uses of ``test data,'' and reliance on metrics that do not represent how automated hiring tools are used in practice. We analyze the reported results in Local Law 144 bias audits alongside the four-fifths rule often used as a measure for assessing adverse impact in employment contexts. Most audits do not report results that would not suggest violations of the four-fifths rule. Crucially, however, we show that these tools could often be in violation of the four-fifths rule when considering potential impacts of missing demographic data. We offer ten practical recommendations to strengthen future legislative efforts that mandate algorithm auditing in hiring and other areas, and contribute an open dataset and codebase for extracting and combining bias audit results to support future auditing efforts.},
+  isbn = {979-8-4007-1482-5},
+  keywords = {algorithm audit,automated employment decision tool,bias audit,four-fifths rule,Local Law 144}
+}
+
+@article{green_FlawsPoliciesRequiring_2022,
+  title = {The Flaws of Policies Requiring Human Oversight of Government Algorithms},
+  author = {Green, Ben},
+  year = 2022,
+  month = jul,
+  journal = {Computer Law \& Security Review},
+  volume = {45},
+  pages = {105681},
+  issn = {2212-473X},
+  doi = {10.1016/j.clsr.2022.105681},
+  urldate = {2026-12-05},
+  abstract = {As algorithms become an influential component of government decision-making around the world, policymakers have debated how governments can attain the benefits of algorithms while preventing the harms of algorithms. One mechanism that has become a centerpiece of global efforts to regulate government algorithms is to require human oversight of algorithmic decisions. Despite the widespread turn to human oversight, these policies rest on an uninterrogated assumption: that people are able to effectively oversee algorithmic decision-making. In this article, I survey 41 policies that prescribe human oversight of government algorithms and find that they suffer from two significant flaws. First, evidence suggests that people are unable to perform the desired oversight functions. Second, as a result of the first flaw, human oversight policies legitimize government uses of faulty and controversial algorithms without addressing the fundamental issues with these tools. Thus, rather than protect against the potential harms of algorithmic decision-making in government, human oversight policies provide a false sense of security in adopting algorithms and enable vendors and agencies to shirk accountability for algorithmic harms. In light of these flaws, I propose a shift from human oversight to institutional oversight as the central mechanism for regulating government algorithms. This institutional approach operates in two stages. First, agencies must justify that it is appropriate to incorporate an algorithm into decision-making and that any proposed forms of human oversight are supported by empirical evidence. Second, these justifications must receive democratic review and approval before the agency can adopt the algorithm.},
+  keywords = {AI regulation,Algorithmic governance,Artificial intelligence,Automated decision-making,Human in the loop,Human oversight,Human-algorithm interactions}
+}
+
+@incollection{gu_ImpactDifferentialPrivacy_2020,
+  title = {The {{Impact}} of {{Differential Privacy}} on {{Model Fairness}} in {{Federated Learning}}},
+  booktitle = {Network and {{System Security}}},
+  author = {Gu, Xiuting and Zhu, Tianqing and Li, Jie and Zhang, Tao and Ren, Wei},
+  editor = {Kuty{\l}owski, Miros{\l}aw and Zhang, Jun and Chen, Chao},
+  year = 2020,
+  volume = {12570},
+  pages = {419--430},
+  publisher = {Springer International Publishing},
+  address = {Cham},
+  doi = {10.1007/978-3-030-65745-1_25},
+  urldate = {2026-09-29},
+  abstract = {Federated learning is a machine learning framework where many clients (e.g. mobile devices or whole organizations) collaboratively train a model under the orchestration of a central server (e.g. service provider), while keeping the training data decentralized. Naively minimizing an aggregate loss function in such a network may disproportionately advantage or disadvantage some of the clients. Thus, federated learning could raise ``unfairness'' according to some fairness metrics. Differential privacy is a privacy model used to protect privacy in federated learning with bounded leakage about the presence of a specific point in the training data. Previous work showed that a reduction in accuracy induced by deep private models disproportionately impacts underrepresented groups. This motivates us to analyze the impact of differential privacy on model fairness in federated learning. In this work, we conduct extensive experiments to evaluate the impact of differential privacy on model fairness in federated learning. Experiments show that, with a proper choice of parameters, differential privacy might improve fairness with an ignoble reduction on accuracy.},
+  isbn = {978-3-030-65744-4 978-3-030-65745-1},
+  langid = {english}
+}
+
+@misc{hadida_ChainofthoughtObfuscationLearned_2026,
+  title = {Chain-of-Thought Obfuscation Learned from Output Supervision Can Generalise to Unseen Tasks},
+  author = {Hadida, Nathaniel Mitrani and Bhanji, Sassan and Tice, Cameron and Radmard, Puria},
+  year = 2026,
+  month = may,
+  number = {arXiv:2601.23086},
+  eprint = {2601.23086},
+  primaryclass = {cs.AI},
+  publisher = {arXiv},
+  doi = {10.48550/arXiv.2601.23086},
+  urldate = {2026-12-05},
+  abstract = {Chain-of-thought (CoT) reasoning provides a significant performance uplift to LLMs by enabling planning, exploration, and deliberation of their actions. CoT is also a powerful tool for monitoring the behaviours of these agents: when faithful, they offer interpretations of the model's decision making process, and an early warning sign for dangerous behaviours. However, optimisation pressures placed on the CoT may cause the model to obfuscate reasoning traces, losing this beneficial property. We show that obfuscation can generalise across tasks; models that learn to obfuscate reasoning involving reward hacking (e.g. accessing and utilising leaked information) generalise both the reward hacking behaviour and its obfuscation in CoT to unseen reward hacking settings. Most worryingly, we show that obfuscation of CoT reasoning, and its generalisation across tasks, also follows when we penalise only the model's final actions after closing its CoT. Our findings suggest that current practices of penalising harmful generations may inadvertently lead to a reduction in the broader monitorability of LLMs in unpredictable ways.},
+  archiveprefix = {arXiv},
+  keywords = {Computer Science - Artificial Intelligence}
+}
+
+@article{hellman_MeasuringAlgorithmicFairness_2020,
+  title = {Measuring {{Algorithmic Fairness}}},
+  author = {Hellman, Deborah},
+  year = 2020,
+  month = jun,
+  journal = {Virginia Law Review},
+  volume = {106},
+  number = {4},
+  publisher = {The Virginia Law Review Association},
+  address = {Charlottesville, United States},
+  issn = {0042-6601},
+  urldate = {2026-12-05},
+  abstract = {Algorithmic decision making is both increasingly common and increasingly controversial. Critics worry that algorithmic tools are not transparent, accountable, or fair. Assessing the fairness of these tools has been especially fraught as it requires that we agree about what fairness is and what it requires. Unfortunately, we do not. The technological literature is now littered with a multitude of measures, each purporting to assess fairness along some dimension. Two types of measures stand out. According to one, algorithmic fairness requires that the score an algorithm produces should be equally accurate for members of legally protected groups---blacks and whites, for example. According to the other, algorithmic fairness requires that the algorithm produce the same percentage of false positives or false negatives for each of the groups at issue. Unfortunately, there is often no way to achieve parity in both these dimensions. This fact has led to a pressing question. Which type of measure should we prioritize and why? This Article makes three contributions to the debate about how best to measure algorithmic fairness: one conceptual, one normative, and one legal. Equal predictive accuracy ensures that a score means the same thing for each group at issue. As such, it relates to what one ought to believe about a scored individual. Because questions of fairness usually relate to action, not belief, this measure is ill-suited as a measure of fairness. This is the Article's conceptual contribution. Second, this Article argues that parity in the ratio of false positives to false negatives is a normatively significant measure. While a lack of parity in this dimension is not constitutive of unfairness, this measure provides important reasons to suspect that unfairness exists. This is the Article's normative contribution. Interestingly, improving the accuracy of algorithms overall will lessen this unfairness. Unfortunately, a common assumption that anti-discrimination law prohibits the use of racial and other protected classifications in all contexts is inhibiting those who design algorithms from making them as fair and accurate as possible. This Article's third contribution is to show that the law poses less of a barrier than many assume.},
+  copyright = {Copyright The Virginia Law Review Association Jun 2020},
+  langid = {english},
+  keywords = {Algorithms,Decision making,Law,Legal research}
+}
+
+@inproceedings{hu_WhatsSexGot_2020,
+  title = {What's Sex Got to Do with Machine Learning?},
+  booktitle = {Proceedings of the 2020 {{Conference}} on {{Fairness}}, {{Accountability}}, and {{Transparency}}},
+  author = {Hu, Lily and {Kohler-Hausmann}, Issa},
+  year = 2020,
+  month = jan,
+  series = {{{FAT}}* '20},
+  pages = {513},
+  publisher = {Association for Computing Machinery},
+  address = {New York, NY, USA},
+  doi = {10.1145/3351095.3375674},
+  urldate = {2026-12-08},
+  abstract = {The debate about fairness in machine learning has largely centered around competing substantive definitions of what fairness or nondiscrimination between groups requires. However, very little attention has been paid to what precisely a group is. Many recent approaches have abandoned observational, or purely statistical, definitions of fairness in favor of definitions that require one to specify a causal model of the data generating process. The implicit ontological assumption of these exercises is that a racial or sex group is a collection of individuals who share a trait or attribute, for example: the group "female" simply consists in grouping individuals who share female-coded sex features. We show this by exploring the formal assumption of modularity in causal models using directed acyclic graphs (DAGs), which hold that the dependencies captured by one causal pathway are invariant to interventions on any other causal pathways. Modeling sex, for example, as a node in a causal model aimed at elucidating fairness questions proposes two substantive claims: 1) There exists a feature, sex-on-its-own, that is an inherent trait of an individual that then (causally) brings about social phenomena external to it in the world; and 2) the relations between sex and its downstream effects can be modified in whichever ways and the former node would still retain the meaning that sex has in our world. Together, these claims suggest sex to be a category that could be different in its (causal) relations with other features of our social world via hypothetical interventions yet still mean what it means in our world. This fundamental stability of categories and causes (unless explicitly intervened on) is essential in the methodology of causal inference, because without it, causal operations can alter the meaning of a category, fundamentally change how it is situated within a causal diagram, and undermine the validity of any inferences drawn on the diagram as corresponding to any real phenomena in the world. We argue that these methods' ontological assumptions about social groups such as sex are conceptual errors. Many of the "effects" that sex purportedly "causes" are in fact constitutive features of sex as a social status. They constitute what it means to be sexed. In other words, together, they give the social meaning of sex features. These social meanings are precisely, we argue, what makes sex discrimination a distinctively morally problematic type of act that differs from mere irrationality or meanness on the basis of a physical feature. Correcting this conceptual error has a number of important implications for how analytical models can be used to detect discrimination. If what makes something discrimination on the basis of a particular social grouping is that the practice acts on what it means to be in that group in a way that we deem wrongful, then what we need from analytical diagrams is a model of what constitutes the social grouping. Such a model would allow us to explain the special moral (and legal) reasons we have to be concerned with the treatment of this category by reference to the empirical social relations and meanings that establish the category as what it is. Only then can we have the normative debate about what is fair or nondiscriminatory vis-\`a-vis that group. We suggest that formal diagrams of constitutive relations would present an entirely different path toward reasoning about discrimination (and relatedly, counterfactuals) because they proffer a model of how the meaning of a social group emerges from its constitutive features. Whereas the value of causal diagrams is to guide the construction and testing of sophisticated modular counterfactuals, the value of constitutive diagrams would be to identify a different kind of counterfactual as central to our inquiry into discrimination: one that asks how the social meaning of a group would be changed if its non-modular features were altered.},
+  isbn = {978-1-4503-6936-7},
+  keywords = {algorithmic fairness,causal inference,discrimination,law,machine learning,social philosophy}
+}
+
+@article{huq_WhatDiscriminatoryIntent_2018,
+  title = {What Is {{Discriminatory Intent}}?},
+  author = {Huq, Aziz},
+  year = 2018,
+  month = jul,
+  journal = {Cornell Law Review},
+  volume = {103},
+  number = {5},
+  pages = {1211--1292},
+  issn = {0010-8847}
+}
+
+@inproceedings{jacovi_FaithfullyInterpretableNLP_2020,
+  title = {Towards {{Faithfully Interpretable NLP Systems}}: {{How Should We Define}} and {{Evaluate Faithfulness}}?},
+  shorttitle = {Towards {{Faithfully Interpretable NLP Systems}}},
+  booktitle = {Proceedings of the 58th {{Annual Meeting}} of the {{Association}} for {{Computational Linguistics}}},
+  author = {Jacovi, Alon and Goldberg, Yoav},
+  editor = {Jurafsky, Dan and Chai, Joyce and Schluter, Natalie and Tetreault, Joel},
+  year = 2020,
+  month = jul,
+  pages = {4198--4205},
+  publisher = {Association for Computational Linguistics},
+  address = {Online},
+  doi = {10.18653/v1/2020.acl-main.386},
+  urldate = {2026-12-05},
+  abstract = {With the growing popularity of deep-learning based NLP models, comes a need for interpretable systems. But what is interpretability, and what constitutes a high-quality interpretation? In this opinion piece we reflect on the current state of interpretability evaluation research. We call for more clearly differentiating between different desired criteria an interpretation should satisfy, and focus on the faithfulness criteria. We survey the literature with respect to faithfulness evaluation, and arrange the current approaches around three assumptions, providing an explicit form to how faithfulness is ``defined'' by the community. We provide concrete guidelines on how evaluation of interpretation methods should and should not be conducted. Finally, we claim that the current binary definition for faithfulness sets a potentially unrealistic bar for being considered faithful. We call for discarding the binary notion of faithfulness in favor of a more graded one, which we believe will be of greater practical utility.}
+}
+
+@article{kleinberg_DiscriminationAgeAlgorithms_2018,
+  title = {Discrimination in the {{Age}} of {{Algorithms}}},
+  author = {Kleinberg, Jon and Ludwig, Jens and Mullainathan, Sendhil and Sunstein, Cass R},
+  year = 2018,
+  month = jan,
+  journal = {Journal of Legal Analysis},
+  volume = {10},
+  pages = {113--174},
+  issn = {2161-7201},
+  doi = {10.1093/jla/laz001},
+  urldate = {2026-12-08},
+  abstract = {The law forbids discrimination. But the ambiguity of human decision-making often makes it hard for the legal system to know whether anyone has discriminated. To understand how algorithms affect discrimination, we must understand how they affect the detection of discrimination. With the appropriate requirements in place, algorithms create the potential for new forms of transparency and hence opportunities to detect discrimination that are otherwise unavailable. The specificity of algorithms also makes transparent tradeoffs among competing values. This implies algorithms are not only a threat to be regulated; with the right safeguards, they can be a potential positive force for equity.}
+}
+
+@misc{korbak_ChainThoughtMonitorability_2025,
+  title = {Chain of {{Thought Monitorability}}: {{A New}} and {{Fragile Opportunity}} for {{AI Safety}}},
+  shorttitle = {Chain of {{Thought Monitorability}}},
+  author = {Korbak, Tomek and Balesni, Mikita and Barnes, Elizabeth and Bengio, Yoshua and Benton, Joe and Bloom, Joseph and Chen, Mark and Cooney, Alan and Dafoe, Allan and Dragan, Anca and Emmons, Scott and Evans, Owain and Farhi, David and Greenblatt, Ryan and Hendrycks, Dan and Hobbhahn, Marius and Hubinger, Evan and Irving, Geoffrey and Jenner, Erik and Kokotajlo, Daniel and Krakovna, Victoria and Legg, Shane and Lindner, David and Luan, David and M{\k a}dry, Aleksander and Michael, Julian and Nanda, Neel and Orr, Dave and Pachocki, Jakub and Perez, Ethan and Phuong, Mary and Roger, Fabien and Saxe, Joshua and Shlegeris, Buck and Soto, Mart{\'i}n and Steinberger, Eric and Wang, Jasmine and Zaremba, Wojciech and Baker, Bowen and Shah, Rohin and Mikulik, Vlad},
+  year = 2025,
+  month = dec,
+  number = {arXiv:2507.11473},
+  eprint = {2507.11473},
+  primaryclass = {cs.AI},
+  publisher = {arXiv},
+  doi = {10.48550/arXiv.2507.11473},
+  urldate = {2026-12-05},
+  abstract = {AI systems that "think" in human language offer a unique opportunity for AI safety: we can monitor their chains of thought (CoT) for the intent to misbehave. Like all other known AI oversight methods, CoT monitoring is imperfect and allows some misbehavior to go unnoticed. Nevertheless, it shows promise and we recommend further research into CoT monitorability and investment in CoT monitoring alongside existing safety methods. Because CoT monitorability may be fragile, we recommend that frontier model developers consider the impact of development decisions on CoT monitorability.},
+  archiveprefix = {arXiv},
+  keywords = {Computer Science - Artificial Intelligence,Computer Science - Machine Learning,Statistics - Machine Learning}
+}
+
+@inproceedings{lakkaraju_HowFoolYou_2020,
+  title = {"{{How}} Do {{I}} Fool You?": {{Manipulating User Trust}} via {{Misleading Black Box Explanations}}},
+  shorttitle = {"{{How}} Do {{I}} Fool You?},
+  booktitle = {Proceedings of the {{AAAI}}/{{ACM Conference}} on {{AI}}, {{Ethics}}, and {{Society}}},
+  author = {Lakkaraju, Himabindu and Bastani, Osbert},
+  year = 2020,
+  month = feb,
+  series = {{{AIES}} '20},
+  pages = {79--85},
+  publisher = {Association for Computing Machinery},
+  address = {New York, NY, USA},
+  doi = {10.1145/3375627.3375833},
+  urldate = {2026-12-05},
+  abstract = {As machine learning black boxes are increasingly being deployed in critical domains such as healthcare and criminal justice, there has been a growing emphasis on developing techniques for explaining these black boxes in a human interpretable manner. There has been recent concern that a high-fidelity explanation of a black box ML model may not accurately reflect the biases in the black box. As a consequence, explanations have the potential to mislead human users into trusting a problematic black box. In this work, we rigorously explore the notion of misleading explanations and how they influence user trust in black box models. Specifically, we propose a novel theoretical framework for understanding and generating misleading explanations, and carry out a user study with domain experts to demonstrate how these explanations can be used to mislead users. Our work is the first to empirically establish how user trust in black box models can be manipulated via misleading explanations.},
+  isbn = {978-1-4503-7110-0},
+  keywords = {black box explanations,model interpretability,user studies,user trust in machine learning}
+}
+
+@misc{lanham_MeasuringFaithfulnessChainofThought_2023,
+  title = {Measuring {{Faithfulness}} in {{Chain}}-of-{{Thought Reasoning}}},
+  author = {Lanham, Tamera and Chen, Anna and Radhakrishnan, Ansh and Steiner, Benoit and Denison, Carson and Hernandez, Danny and Li, Dustin and Durmus, Esin and Hubinger, Evan and Kernion, Jackson and Luko{\v s}i{\=u}t{\.e}, Kamil{\.e} and Nguyen, Karina and Cheng, Newton and Joseph, Nicholas and Schiefer, Nicholas and Rausch, Oliver and Larson, Robin and McCandlish, Sam and Kundu, Sandipan and Kadavath, Saurav and Yang, Shannon and Henighan, Thomas and Maxwell, Timothy and {Telleen-Lawton}, Timothy and Hume, Tristan and {Hatfield-Dodds}, Zac and Kaplan, Jared and Brauner, Jan and Bowman, Samuel R. and Perez, Ethan},
+  year = 2023,
+  month = jul,
+  number = {arXiv:2307.13702},
+  eprint = {2307.13702},
+  primaryclass = {cs.AI},
+  publisher = {arXiv},
+  doi = {10.48550/arXiv.2307.13702},
+  urldate = {2026-12-05},
+  abstract = {Large language models (LLMs) perform better when they produce step-by-step, "Chain-of-Thought" (CoT) reasoning before answering a question, but it is unclear if the stated reasoning is a faithful explanation of the model's actual reasoning (i.e., its process for answering the question). We investigate hypotheses for how CoT reasoning may be unfaithful, by examining how the model predictions change when we intervene on the CoT (e.g., by adding mistakes or paraphrasing it). Models show large variation across tasks in how strongly they condition on the CoT when predicting their answer, sometimes relying heavily on the CoT and other times primarily ignoring it. CoT's performance boost does not seem to come from CoT's added test-time compute alone or from information encoded via the particular phrasing of the CoT. As models become larger and more capable, they produce less faithful reasoning on most tasks we study. Overall, our results suggest that CoT can be faithful if the circumstances such as the model size and task are carefully chosen.},
+  archiveprefix = {arXiv},
+  keywords = {Computer Science - Artificial Intelligence,Computer Science - Computation and Language,Computer Science - Machine Learning}
+}
+
+@misc{li_ChainofThoughtOversightRequires_2026,
+  title = {Chain-of-{{Thought Oversight Requires Separate Evidence}} for {{Faithfulness}} and {{Monitorability}}},
+  author = {Li, Sichao and Ma, Sai and Hu, Xiyang and Zhong, Chudi and Liu, Tongliang},
+  year = 2026,
+  month = nov,
+  number = {arXiv:2611.01620},
+  eprint = {2611.01620},
+  primaryclass = {cs.AI},
+  publisher = {arXiv},
+  doi = {10.48550/arXiv.2611.01620},
+  urldate = {2026-12-05},
+  abstract = {A common assumption in chain-of-thought (CoT) oversight is that a visible reasoning trace makes model behavior easier to monitor. We argue that this assumption can conflate distinct properties along a chain linking a model's internal computation, reasoning artifacts, outputs, and monitor judgments. We identify four properties along this chain: reasoning visibility (whether a trace is accessible), mechanistic faithfulness (whether a trace reflects internal computation), mechanistic localizability (whether a compact causal mechanism can be isolated), and behavioral monitorability (whether a monitor can detect the target behavior). Two complementary case studies across three open-weight reasoning models show why these distinctions matter. In the security vulnerability reasoning study, probes and activation ablations provide evidence of internal representation and causal influence, but a monitor with access to the reference answer does not outperform the majority-class baseline in a held-out test. In authority-hint factual reasoning study, a monitor correctly distinguishes changed from unchanged answers, but seven mechanistic analyses do not isolate a compact causal mechanism. These results show that evidence for one claim does not establish the others. We therefore propose an evidential-chain reporting standard. Each claim carries a licensing statement that specifies its target property, access tier, and artifact, and labels each required link as supported, unsupported, or assumed. These assessments determine whether the conclusion is licensed, conditionally licensed, or not licensed.},
+  archiveprefix = {arXiv},
+  keywords = {Computer Science - Artificial Intelligence,Computer Science - Cryptography and Security}
+}
+
+@misc{ling_FedFDPFairnessAwareFederated_2026,
+  title = {{{FedFDP}}: {{Fairness-Aware Federated Learning}} with {{Differential Privacy}}},
+  shorttitle = {{{FedFDP}}},
+  author = {Ling, Xinpeng and Fu, Jie and Wang, Kuncan and Li, Huifa and Cheng, Tong and Chen, Zhili},
+  year = 2026,
+  month = jan,
+  number = {arXiv:2402.16028},
+  eprint = {2402.16028},
+  primaryclass = {cs.CR},
+  publisher = {arXiv},
+  doi = {10.48550/arXiv.2402.16028},
+  urldate = {2026-09-29},
+  abstract = {Federated learning (FL) is an emerging machine learning paradigm designed to address the challenge of data silos, attracting considerable attention. However, FL encounters persistent issues related to fairness and data privacy. To tackle these challenges simultaneously, we propose a fairness-aware federated learning algorithm called FedFair. Building on FedFair, we introduce differential privacy to create the FedFDP algorithm, which addresses trade-offs among fairness, privacy protection, and model performance. In FedFDP, we developed a fairness-aware gradient clipping technique to explore the relationship between fairness and differential privacy. Through convergence analysis, we identified the optimal fairness adjustment parameters to achieve both maximum model performance and fairness. Additionally, we present an adaptive clipping method for uploaded loss values to reduce privacy budget consumption. Extensive experimental results show that FedFDP significantly surpasses state-of-the-art solutions in both model performance and fairness.},
+  archiveprefix = {arXiv},
+  langid = {english},
+  keywords = {Computer Science - Cryptography and Security}
+}
+
+@article{lipton_MythosModelInterpretability_2018,
+  title = {The {{Mythos}} of {{Model Interpretability}}},
+  author = {Lipton, Zachary C.},
+  year = 2018,
+  month = jun,
+  journal = {Queue},
+  volume = {16},
+  number = {3},
+  pages = {31--57},
+  publisher = {Association for Computing Machinery},
+  doi = {10.1145/3236386.3241340},
+  urldate = {2026-12-05},
+  abstract = {Supervised machine-learning models boast remarkable predictive capabilities. But can you trust your model? Will it work in deployment? What else can it tell you about the world?}
+}
+
+@inproceedings{lundberg_UnifiedApproachInterpreting_2017,
+  title = {A {{Unified Approach}} to {{Interpreting Model Predictions}}},
+  booktitle = {Advances in {{Neural Information Processing Systems}}},
+  author = {Lundberg, Scott M and Lee, Su-In},
+  year = 2017,
+  volume = {30},
+  publisher = {Curran Associates, Inc.},
+  urldate = {2026-12-05},
+  abstract = {Understanding why a model makes a certain prediction can be as crucial as the prediction's accuracy in many applications. However, the highest accuracy for large modern datasets is often achieved by complex models that even experts struggle to interpret, such as ensemble or deep learning models, creating a tension between accuracy and interpretability. In response, various methods have recently been proposed to help users interpret the predictions of complex models, but it is often unclear how these methods are related and when one method is preferable over another. To address this problem, we present a unified framework for interpreting predictions, SHAP (SHapley Additive exPlanations). SHAP assigns each feature an importance value for a particular prediction. Its novel components include: (1) the identification of a new class of additive feature importance measures, and (2) theoretical results showing there is a unique solution in this class with a set of desirable properties. The new class unifies six existing methods, notable because several recent methods in the class lack the proposed desirable properties. Based on insights from this unification, we present new methods that show improved computational performance and/or better consistency with human intuition than previous approaches.}
+}
+
+@inproceedings{lyu_FaithfulChainofThoughtReasoning_2023,
+  title = {Faithful {{Chain}}-of-{{Thought Reasoning}}},
+  booktitle = {Proceedings of the 13th {{International Joint Conference}} on {{Natural Language Processing}} and the 3rd {{Conference}} of the {{Asia-Pacific Chapter}} of the {{Association}} for {{Computational Linguistics}} ({{Volume}} 1: {{Long Papers}})},
+  author = {Lyu, Qing and Havaldar, Shreya and Stein, Adam and Zhang, Li and Rao, Delip and Wong, Eric and Apidianaki, Marianna and {Callison-Burch}, Chris},
+  editor = {Park, Jong C. and Arase, Yuki and Hu, Baotian and Lu, Wei and Wijaya, Derry and Purwarianti, Ayu and Krisnadhi, Adila Alfa},
+  year = 2023,
+  month = nov,
+  pages = {305--329},
+  publisher = {Association for Computational Linguistics},
+  address = {Nusa Dua, Bali},
+  doi = {10.18653/v1/2023.ijcnlp-main.20},
+  urldate = {2026-12-05}
+}
+
+@article{moreau_WhatDiscrimination_2010,
+  title = {What {{Is Discrimination}}?},
+  author = {Moreau, Sophia},
+  year = 2010,
+  journal = {Philosophy \& Public Affairs},
+  volume = {38},
+  number = {2},
+  pages = {143--179},
+  issn = {1088-4963},
+  doi = {10.1111/j.1088-4963.2010.01181.x},
+  urldate = {2026-12-05},
+  langid = {english}
+}
+
+@inproceedings{ribeiro_WhyShouldTrust_2016,
+  title = {"{{Why Should I Trust You}}?": {{Explaining}} the {{Predictions}} of {{Any Classifier}}},
+  shorttitle = {"{{Why Should I Trust You}}?},
+  booktitle = {Proceedings of the 22nd {{ACM SIGKDD International Conference}} on {{Knowledge Discovery}} and {{Data Mining}}},
+  author = {Ribeiro, Marco Tulio and Singh, Sameer and Guestrin, Carlos},
+  year = 2016,
+  month = aug,
+  series = {{{KDD}} '16},
+  pages = {1135--1144},
+  publisher = {Association for Computing Machinery},
+  address = {New York, NY, USA},
+  doi = {10.1145/2939672.2939778},
+  urldate = {2026-12-05},
+  abstract = {Despite widespread adoption, machine learning models remain mostly black boxes. Understanding the reasons behind predictions is, however, quite important in assessing trust, which is fundamental if one plans to take action based on a prediction, or when choosing whether to deploy a new model. Such understanding also provides insights into the model, which can be used to transform an untrustworthy model or prediction into a trustworthy one. In this work, we propose LIME, a novel explanation technique that explains the predictions of any classifier in an interpretable and faithful manner, by learning an interpretable model locally varound the prediction. We also propose a method to explain models by presenting representative individual predictions and their explanations in a non-redundant way, framing the task as a submodular optimization problem. We demonstrate the flexibility of these methods by explaining different models for text (e.g. random forests) and image classification (e.g. neural networks). We show the utility of explanations via novel experiments, both simulated and with human subjects, on various scenarios that require trust: deciding if one should trust a prediction, choosing between models, improving an untrustworthy classifier, and identifying why a classifier should not be trusted.},
+  isbn = {978-1-4503-4232-2},
+  keywords = {black box classifier,explaining machine learning,interpretability,interpretable machine learning}
+}
+
+@article{rudin_StopExplainingBlack_2019,
+  title = {Stop Explaining Black Box Machine Learning Models for High Stakes Decisions and Use Interpretable Models Instead},
+  author = {Rudin, Cynthia},
+  year = 2019,
+  month = may,
+  journal = {Nature Machine Intelligence},
+  volume = {1},
+  number = {5},
+  pages = {206--215},
+  publisher = {Nature Publishing Group},
+  issn = {2522-5839},
+  doi = {10.1038/s42256-019-0048-x},
+  urldate = {2026-12-05},
+  abstract = {Black box machine learning models are currently being used for high-stakes decision making throughout society, causing problems in healthcare, criminal justice and other domains. Some people hope that creating methods for explaining these black box models will alleviate some of the problems, but trying to explain black box models, rather than creating models that are interpretable in the first place, is likely to perpetuate bad practice and can potentially cause great harm to society. The way forward is to design models that are inherently interpretable. This Perspective clarifies the chasm between explaining black boxes and using inherently interpretable models, outlines several key reasons why explainable black boxes should be avoided in high-stakes decisions, identifies challenges to interpretable machine learning, and provides several example applications where interpretable models could potentially replace black box models in criminal justice, healthcare and computer vision.},
+  copyright = {2019 Springer Nature Limited},
+  langid = {english},
+  keywords = {Computer science,Criminology,Science,Statistics,technology and society}
+}
+
+@article{selbst_IntuitiveAppealExplainable_2018,
+  title = {The {{Intuitive Appeal}} of {{Explainable Machines}}},
+  author = {Selbst, Andrew and Barocas, Solon},
+  year = 2018,
+  month = jan,
+  journal = {Fordham Law Review},
+  volume = {87},
+  number = {3},
+  pages = {1085}
+}
+
+@inproceedings{slack_FoolingLIMESHAP_2020,
+  title = {Fooling {{LIME}} and {{SHAP}}: {{Adversarial Attacks}} on {{Post}} Hoc {{Explanation Methods}}},
+  shorttitle = {Fooling {{LIME}} and {{SHAP}}},
+  booktitle = {Proceedings of the {{AAAI}}/{{ACM Conference}} on {{AI}}, {{Ethics}}, and {{Society}}},
+  author = {Slack, Dylan and Hilgard, Sophie and Jia, Emily and Singh, Sameer and Lakkaraju, Himabindu},
+  year = 2020,
+  month = feb,
+  series = {{{AIES}} '20},
+  pages = {180--186},
+  publisher = {Association for Computing Machinery},
+  address = {New York, NY, USA},
+  doi = {10.1145/3375627.3375830},
+  urldate = {2026-12-05},
+  abstract = {As machine learning black boxes are increasingly being deployed in domains such as healthcare and criminal justice, there is growing emphasis on building tools and techniques for explaining these black boxes in an interpretable manner. Such explanations are being leveraged by domain experts to diagnose systematic errors and underlying biases of black boxes. In this paper, we demonstrate that post hoc explanations techniques that rely on input perturbations, such as LIME and SHAP, are not reliable. Specifically, we propose a novel scaffolding technique that effectively hides the biases of any given classifier by allowing an adversarial entity to craft an arbitrary desired explanation. Our approach can be used to scaffold any biased classifier in such a way that its predictions on the input data distribution still remain biased, but the post hoc explanations of the scaffolded classifier look innocuous. Using extensive evaluation with multiple real world datasets (including COMPAS), we demonstrate how extremely biased (racist) classifiers crafted by our framework can easily fool popular explanation techniques such as LIME and SHAP into generating innocuous explanations which do not reflect the underlying biases.},
+  isbn = {978-1-4503-7110-0},
+  keywords = {adversarial attacks,bias detection,black box explanations,model interpretability}
+}
+
+@inproceedings{turpin_LanguageModelsDon_2023,
+  title = {Language {{Models Don}}'t {{Always Say What They Think}}: {{Unfaithful Explanations}} in {{Chain}}-of-{{Thought Prompting}}},
+  shorttitle = {Language {{Models Don}}' t {{Always Say What They Think}}},
+  booktitle = {Advances in {{Neural Information Processing Systems}}},
+  author = {Turpin, Miles and Michael, Julian and Perez, Ethan and Bowman, Samuel},
+  year = 2023,
+  volume = {36},
+  pages = {74952--74965},
+  publisher = {Curran Associates, Inc.},
+  doi = {10.52202/075280-3275},
+  urldate = {2026-10-15},
+  abstract = {Large Language Models (LLMs) can achieve strong performance on many tasks by producing step-by-step reasoning before giving a final output, often referred to as chain-of-thought reasoning (CoT). It is tempting to interpret these CoT explanations as the LLM's process for solving a task. This level of transparency into LLMs' predictions would yield significant safety benefits. However, we find that CoT explanations can systematically misrepresent the true reason for a model's prediction. We demonstrate that CoT explanations can be heavily influenced by adding biasing features to model inputs---e.g., by reordering the multiple-choice options in a few-shot prompt to make the answer always "(A)"---which models systematically fail to mention in their explanations. When we bias models toward incorrect answers, they frequently generate CoT explanations rationalizing those answers. This causes accuracy to drop by as much as 36\% on a suite of 13 tasks from BIG-Bench Hard, when testing with GPT-3.5 from OpenAI and Claude 1.0 from Anthropic. On a social-bias task, model explanations justify giving answers in line with stereotypes without mentioning the influence of these social biases. Our findings indicate that CoT explanations can be plausible yet misleading, which risks increasing our trust in LLMs without guaranteeing their safety. Building more transparent and explainable systems will require either improving CoT faithfulness through targeted efforts or abandoning CoT in favor of alternative methods.}
+}
+
+@article{vasconcelos_ExplanationsCanReduce_2023,
+  title = {Explanations {{Can Reduce Overreliance}} on {{AI Systems During Decision-Making}}},
+  author = {Vasconcelos, Helena and J{\"o}rke, Matthew and {Grunde-McLaughlin}, Madeleine and Gerstenberg, Tobias and Bernstein, Michael S. and Krishna, Ranjay},
+  year = 2023,
+  month = apr,
+  journal = {Proceedings of the ACM on Human-Computer Interaction},
+  volume = {7},
+  number = {CSCW1},
+  pages = {129:1-38},
+  doi = {10.1145/3579605},
+  urldate = {2026-12-05},
+  abstract = {Prior work has identified a resilient phenomenon that threatens the performance of human-AI decision-making teams: overreliance, when people agree with an AI, even when it is incorrect. Surprisingly, overreliance does not reduce when the AI produces explanations for its predictions, compared to only providing predictions. Some have argued that overreliance results from cognitive biases or uncalibrated trust, attributing overreliance to an inevitability of human cognition. By contrast, our paper argues that people strategically choose whether or not to engage with an AI explanation, demonstrating empirically that there are scenarios where AI explanations reduce overreliance. To achieve this, we formalize this strategic choice in a cost-benefit framework, where the costs and benefits of engaging with the task are weighed against the costs and benefits of relying on the AI. We manipulate the costs and benefits in a maze task, where participants collaborate with a simulated AI to find the exit of a maze. Through 5 studies (N = 731), we find that costs such as task difficulty (Study 1), explanation difficulty (Study 2, 3), and benefits such as monetary compensation (Study 4) affect overreliance. Finally, Study 5 adapts the Cognitive Effort Discounting paradigm to quantify the utility of different explanations, providing further support for our framework. Our results suggest that some of the null effects found in literature could be due in part to the explanation not sufficiently reducing the costs of verifying the AI's prediction.},
+  keywords = {cost-benefit analysis,decision-making,explainable AI,human-AI collaboration}
+}
+
+@article{wachter_CounterfactualExplanationsOpening_2017,
+  title = {Counterfactual {{Explanations}} without {{Opening}} the {{Black Box}}: {{Automated Decisions}} and the {{GDPR}}},
+  shorttitle = {Counterfactual {{Explanations}} without {{Opening}} the {{Black Box}}},
+  author = {Wachter, Sandra and Mittelstadt, Brent and Russell, Chris},
+  year = {2017--2018},
+  journal = {Harvard Journal of Law \& Technology (Harvard JOLT)},
+  volume = {31},
+  pages = {841}
+}
+
+@inproceedings{wright_NullComplianceNYC_2024,
+  title = {Null {{Compliance}}: {{NYC Local Law}} 144 and the Challenges of Algorithm Accountability},
+  shorttitle = {Null {{Compliance}}},
+  booktitle = {Proceedings of the 2024 {{ACM Conference}} on {{Fairness}}, {{Accountability}}, and {{Transparency}}},
+  author = {Wright, Lucas and Muenster, Roxana Mika and Vecchione, Briana and Qu, Tianyao and Cai, Pika (Senhuang) and Smith, Alan and Comm 2450 Student Investigators and Metcalf, Jacob and Matias, J. Nathan},
+  year = 2024,
+  month = jun,
+  series = {{{FAccT}} '24},
+  pages = {1701--1713},
+  publisher = {Association for Computing Machinery},
+  address = {New York, NY, USA},
+  doi = {10.1145/3630106.3658998},
+  urldate = {2026-12-08},
+  abstract = {In July 2023, New York City became the first jurisdiction globally to mandate bias audits for commercial algorithmic systems, specifically for automated employment decisions systems (AEDTs) used in hiring and promotion. Local Law 144 (LL 144) requires AEDTs to be independently audited annually for race and gender bias, and the audit report must be publicly posted. Additionally, employers are obligated to post a transparency notice with the job listing. In this study, 155 student investigators recorded 391 employers' compliance with LL 144 and the user experience for prospective job applicants. Among these employers, 18 posted audit reports and 13 posted transparency notices. These rates could potentially be explained by a significant limitation in the accountability mechanisms enacted by LL 144. Since the law grants employers substantial discretion over whether their system is in scope of the law, a null result cannot be said to indicate non-compliance, a condition we call "null compliance." Employer discretion may also explain our finding that nearly all audits reported an impact factor over 0.8, a rule of thumb often used in employment discrimination cases. We also find that the benefit of LL 144 to ordinary job seekers is limited due to shortcomings in accessibility and usability. Our findings offer important lessons for policy-makers as they consider regulating algorithmic systems, particularly the degree of discretion to grant to regulated parties and the limitations of relying on transparency and end-user accountability.},
+  isbn = {979-8-4007-0450-5},
+  keywords = {algorithm audit,bias,compliance,transparency}
+}
+
+@misc{yao_SoKWhatMakes_2025,
+  title = {{{SoK}}: {{What Makes Private Learning Unfair}}?},
+  shorttitle = {{{SoK}}},
+  author = {Yao, Kai and Juarez, Marc},
+  year = 2025,
+  month = jan,
+  number = {arXiv:2501.14414},
+  eprint = {2501.14414},
+  primaryclass = {cs.LG},
+  publisher = {arXiv},
+  doi = {10.48550/arXiv.2501.14414},
+  urldate = {2026-09-29},
+  abstract = {Differential privacy has emerged as the most studied framework for privacy-preserving machine learning. However, recent studies show that enforcing differential privacy guarantees can not only significantly degrade the utility of the model, but also amplify existing disparities in its predictive performance across demographic groups. Although there is extensive research on the identification of factors that contribute to this phenomenon, we still lack a complete understanding of the mechanisms through which differential privacy exacerbates disparities. The literature on this problem is muddled by varying definitions of fairness, differential privacy mechanisms, and inconsistent experimental settings, often leading to seemingly contradictory results.},
+  archiveprefix = {arXiv},
+  langid = {english},
+  keywords = {Computer Science - Cryptography and Security,Computer Science - Machine Learning}
+}
