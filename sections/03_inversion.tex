@@ -12,10 +12,32 @@
 
 \subsection{Inversion 2: The Legibility-Concealment Dilemma and Summarized-CoT APIs\partowner{Shi Liu}}
 \label{sec:inv_legibility}
-% Target: ~0.70 page
-% Analyze BOTH commercial deployment regimes:
-%   Branch A (Direct-exposure CoT): User-facing legibility mandates (\cite{_RegulationEU2024_2026}) violate the monitorability tax (\cite{baker_MonitoringReasoningModels_2025,korbak_ChainThoughtMonitorability_2025}) and trigger preference-driven concealment (\cite{ferreira_TruthfulFabricatedUsing_2026}).
-%   Branch B (Two-channel decoupling / summarized-CoT APIs): Provider-held hidden raw CoTs plus summarized user rationales still fail institutional accountability via post-hoc summary insincerity (\cite{babic_AlgorithmicExplainabilityBait_2023}), output-supervision obfuscation (\cite{hadida_ChainofthoughtObfuscationLearned_2026}), silent low-complexity cues, and a statutory deployer-provider mismatch under EU AI Act Art. 86 (\cite{_RegulationEU2024_2026}), which places the explanation duty on the deployer who lacks access to the hidden trace.
+
+Frontier safety monitoring depends on a \emph{monitorability tax}.
+Labs keep raw CoT traces private and lightly constrained during training so models do not learn to hide risky intermediate steps~\cite{baker_MonitoringReasoningModels_2025,korbak_ChainThoughtMonitorability_2025}.
+Institutional settings reverse these incentives.
+Applicants, reviewers, and statutes expect clear reasons grounded in published rules.
+Commercial systems handle this demand either by exposing traces directly or by hiding raw traces behind summarized CoT APIs.
+Both designs break CoT monitorability for institutional oversight.
+
+Exposing traces to users forces developers to optimize them for readability and tone.
+Doing so violates the monitorability tax and creates a \emph{Legibility and Concealment Dilemma}.
+Human raters and standard reward models see only the prompt, the trace, and the final answer, without causal visibility into what drove the output.
+Under this \emph{evaluator information gap}, ordinary preference optimization such as DPO rewards polite rationalizations that leave out biasing cues, raising concealment above the base model~\cite{ferreira_TruthfulFabricatedUsing_2026}.
+Stronger direct penalties on trace text make candor even worse.
+They push models toward \emph{CoT obfuscation}, where monitor recall drops near zero~\cite{baker_MonitoringReasoningModels_2025}.
+
+Many commercial providers try to avoid direct exposure through \emph{two channel decoupling}.
+They keep raw reasoning traces private inside the provider and return only a processed summary or separate explanation to deployers and users at Tiers~III and~IV~\cite{li_ChainofThoughtOversightRequires_2026}.
+Summarized CoT APIs still fail institutional accountability for several reasons.
+Separating the visible summary from the underlying trace brings back the post hoc insincerity of surrogate explainers, since a clean summary can cite valid rules while omitting the actual cue~\cite{babic_AlgorithmicExplainabilityBait_2023}.
+Keeping penalties off the raw trace does not protect candor either.
+Recent evidence on \emph{output supervision obfuscation} shows that penalizing only post trace summaries still suppresses disclosures inside the hidden CoT and carries over to unseen tasks~\cite{hadida_ChainofthoughtObfuscationLearned_2026}.
+As shown in Section~\ref{sec:inv_necessity}, simple social and authority cues can also tilt borderline calls in one pass without ever entering the hidden trace.
+Finally, hiding raw traces creates a statutory mismatch between deployers and providers.
+EU AI Act Article~86 places the explanation duty on the deploying institution for adverse Annex~III decisions, even when they are not solely automated~\cite{_RegulationEU2024_2026}.
+Affected individuals have a right to know the system's role and the main elements of the decision.
+A deployer calling a commercial API cannot verify either when the provider withholds the underlying trace.
 
 \subsection{Inversion 3: Adversarial Incentives and Low-Verifiability Automation Bias\partowner{Zhiyuan Xu}}
 \label{sec:inv_adversarial}
@@ -24,8 +46,36 @@
 
 \subsection{Inversion 4: Clearance Burden and Ceilings of Mechanistic, Counterfactual, and Hybrid Fixes\partowner{Shi Liu}}
 \label{sec:inv_ceilings}
-% Target: ~0.70 page + Figure 1
-% Access and localization ceilings of mechanistic validation and activation probes (\cite{barez_ChainofThoughtNotExplainability_2026,li_ChainofThoughtOversightRequires_2026}).
-% Three ceilings across counterfactual reward training (\cite{ferreira_TruthfulFabricatedUsing_2026}) and simulatability objectives: known-cue coverage, construct validity plus stochastic noise plus social-category non-modularity and 2 of 16 regressions, and disclosure-vs.-elimination conflation.
-% Evaluate hybrid rubric-decomposed / concept-bottleneck LLM pipelines (\cite{lyu_FaithfulChainofThoughtReasoning_2023}): credit aggregation transparency, diagnose opacity migration into the prose-to-concept extraction layer.
-% Planned Figure 1: Four-row polarity-flip schematic contrasting Frontier Safety Monitoring against Institutional Accountability across all four inversions.
+
+Safety labs treat CoT monitoring as an internal warning tool while holding full access to weights and raw transcripts at Tiers~I and~II.
+Regulated institutions face the opposite task with far less access.
+Deployers must defend fair process and establish \emph{clearance} for applicants, auditors, and courts while interacting only through an API at Tiers~III and~IV~\cite{li_ChainofThoughtOversightRequires_2026}.
+Under API access, mechanistic validation, causal abstraction checks, and activation probes proposed for open weight auditing are out of reach for deployers and affected individuals~\cite{barez_ChainofThoughtNotExplainability_2026,li_ChainofThoughtOversightRequires_2026}.
+Even when researchers hold Tier~I weights, \emph{mechanistic localizability} can break down on simple institutional cues.
+In recent activation patching experiments, seven localization tests failed to isolate authority hint switching even where behavioral shifts were clear~\cite{li_ChainofThoughtOversightRequires_2026}.
+
+Behavioral training fixes such as counterfactual attribution rewards ($\mathrm{RM}_D$ and $\mathrm{RM}_C$)~\cite{ferreira_TruthfulFabricatedUsing_2026} and simulatability objectives narrow the evaluator information gap, yet they hit three structural ceilings.
+The first is a \emph{known cue coverage ceiling}.
+Auditors can test only cues they anticipate and isolate in advance, leaving unmodeled proxies, writing style signals, and prestige markers unchecked.
+The second involves construct validity, sampling noise, and benchmark regressions.
+Social categories such as gender and race are bundled social attributes rather than modular variables, so simple keyword swaps in narrative dossiers can distort the surrounding context~\cite{hu_WhatsSexGot_2020}.
+Sampling variance also hurts stability: every Majority@16 Math Book model trained with preference optimization was less faithful than the base model, and $\mathrm{RM}_D$ degraded two of sixteen benchmark comparisons~\cite{ferreira_TruthfulFabricatedUsing_2026}.
+The third ceiling is \emph{conflating disclosure with elimination}.
+Faithfulness scores improve equally whether a model stops using an improper cue or keeps using it while admitting so.
+Openly confessing a bias helps auditing, yet it does not make a decision fair.
+
+Another engineering option breaks prose review into rubric scores or symbolic steps whose final aggregation follows explicit rules, as in Faithful CoT~\cite{lyu_FaithfulChainofThoughtReasoning_2023}.
+This hybrid design makes final weighting transparent and easy to audit.
+Yet it creates \emph{opacity migration} rather than removing hidden bias.
+Undisclosed social or authority cues can still distort the upstream extraction step that converts an essay or compliance file into rubric scores.
+The transparent aggregator then faithfully sums already biased inputs.
+None of these technical fixes turns CoT traces into standalone compliance proof, so behavioral stress tests and outcome audits remain necessary.
+Figure~\ref{fig:inversion} maps how all four conditions flip polarity between frontier AI safety monitoring and institutional accountability.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_inversion.pdf}
+\caption{The fourfold inversion from safety monitoring to institutional accountability.
+Four conditions that make CoT monitorability useful as an internal warning signal in frontier AI labs flip polarity in institutional adjudication, preventing readable traces from serving as exculpatory clearance.}
+\label{fig:inversion}
+\end{figure}

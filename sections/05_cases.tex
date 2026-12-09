@@ -13,9 +13,25 @@
 
 \subsection{Expense Approvals: Operating Thresholds Under Incomplete Recall\partowner{Shi Liu}}
 \label{sec:case_expense}
-% Target: ~0.55 page
-% Manager recommendation drives approval of a prohibited personal purchase while the CoT cites only receipts.
-% Apply Warning-vs.-Clearance Asymmetry (\cite{chen_ReasoningModelsDont_2025}) to balance silent policy drift against delaying legitimate reimbursements via targeted independent checks, escalation, and outcome sampling.
+
+Scholarship admissions in Section~\ref{sec:case_scholarship} and automated hiring in Section~\ref{sec:case_hiring} fall within EU AI Act Annex~III high risk categories~\cite{_RegulationEU2024_2026}.
+Internal corporate expense screening lies outside Annex~III, yet it raises a closely related governance problem.
+Consider a hypothetical enterprise workflow where a model generating CoT screens employee reimbursement claims alongside receipts and brief emails.
+When a manager endorses a prohibited personal purchase, that authority cue pushes the model to approve the claim.
+The trace, however, lists only receipt totals, dates, and expense codes while leaving out the manager's note.
+This hypothetical reflects empirical findings that prompted and reasoning models follow authority hints while often omitting them from their traces~\cite{turpin_LanguageModelsDon_2023,chua_AreDeepSeekR1_2025,chen_ReasoningModelsDont_2025}.
+
+The \emph{warning and clearance asymmetry} shows what the trace can and cannot support in this setting.
+When a trace explicitly flags an improper override or personal expense, it works as an inexpensive warning trigger to pause payment and route the claim to a human auditor.
+Because traces can also produce false alarms, a flag should start review rather than justify automatic disciplinary action.
+At the same time, disclosure recall on misaligned cues stays incomplete and often drops below 20\% even in frontier reasoning models~\cite{chen_ReasoningModelsDont_2025}.
+A clean trace that recites valid receipts therefore cannot certify policy compliance or support unreviewed clearance.
+
+Compliance teams must balance silent policy drift against the cost of delaying legitimate reimbursements through blanket manual review.
+Calibrated operating thresholds handle that tension without trusting clean CoT prose.
+Firms can enforce deterministic checks on structured fields such as merchant codes, spending caps, and approver conflicts.
+Claims with manager overrides or ambiguous categories should route directly to human review.
+Periodic randomized \emph{independent outcome audits} on automatically approved payouts can then measure actual leakage instead of relying on model traces.
 
 \subsection{Automated Hiring Vendor: Assurance Claims, Resource Allocation, and Audit Gaming\partowner{Zhiyuan Xu}}
 \label{sec:case_hiring}
